@@ -5,7 +5,10 @@
       "namespace": "android_app",
       "package_name": "de.wortspiel.wordsandwich",
       "sha256_cert_fingerprints": [
-        "26:A0:C4:43:C6:B3:0D:41:35:90:CB:B4:1C:02:E7:8E:9A:0F:6B:EE:C2:F1:72:C4:29:9C:FC:AB:69:59:19:55"
+        "26:A0:C4:43:C6:B3:0D:41:35:90:CB:B4:1C:02:E7:8E:9A:0F:6B:EE:C2:F1:72:C4:29:9C:FC:AB:69:59:19:55",
+        "4A:07:5A:C0:1F:CE:1F:A9:30:25:F8:B5:12:48:E1:23:F2:D6:04:58:B3:E0:48:BC:26:0D:E3:3B:CC:EE:72:14",
+        "CA:15:FD:5E:47:99:6E:F0:F4:18:6F:62:9D:6B:98:49:CF:1F:91:2C:26:DB:91:B4:4F:2B:B1:AF:38:53:A0:B4",
+        "A8:4F:B4:56:AD:E6:D2:24:02:8C:BA:02:08:AB:FF:D0:15:5A:AA:0A:D7:F1:1B:5E:6B:AD:02:F0:0E:BD:27:FA"
       ]
     }
   }
