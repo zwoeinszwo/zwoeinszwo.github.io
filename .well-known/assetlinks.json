@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.wortspiel.wordsandwich",
+      "sha256_cert_fingerprints": [
+        "26:A0:C4:43:C6:B3:0D:41:35:90:CB:B4:1C:02:E7:8E:9A:0F:6B:EE:C2:F1:72:C4:29:9C:FC:AB:69:59:19:55"
+      ]
+    }
+  }
+]

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>Word Sandwich: Duell</title>
+<style>
+  :root { --night: #0c131b; --panel: #121c26; --mint: #3ddbb0; --ice: #e8f1f2; --muted: #9db0ba; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 2rem 1rem; display: grid; place-items: center;
+    background: var(--night); color: var(--ice); font: 1.0625rem/1.5 system-ui, sans-serif;
+  }
+  main { width: 100%; max-width: 26rem; text-align: center; }
+  h1 { margin: 0; color: var(--mint); font-size: 1.5rem; letter-spacing: .05em; text-transform: uppercase; }
+  .tiles { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 2rem 0; color: var(--mint); }
+  .tile {
+    width: 6rem; height: 6rem; display: grid; place-items: center; border: 2px solid var(--mint); border-radius: 1.5rem;
+    background: var(--panel); box-shadow: 0 0 1.1rem rgb(61 219 176 / .45); color: var(--ice); font-size: 3.25rem; font-weight: 700;
+  }
+  h2 { margin: 0 0 .5rem; font-size: 1.375rem; }
+  p { margin: 0 0 1rem; }
+  .button {
+    display: block; margin: 1.5rem 0; padding: .875rem 1rem; border-radius: 2rem;
+    background: var(--mint); color: #00291f; font-weight: 700; text-decoration: none;
+  }
+  .button:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
+  .code { font-size: 1.75rem; font-weight: 700; letter-spacing: .05em; }
+  .note { color: var(--muted); font-size: .9375rem; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Word Sandwich</h1>
+  <div class="tiles" aria-hidden="true"><span class="tile">?</span>•••<span class="tile">?</span></div>
+  <section id="duel" hidden>
+    <h2>Du wurdest herausgefordert!</h2>
+    <p>Finde in 60 Sekunden mehr Wörter mit denselben Buchstaben als dein Freund.</p>
+    <a class="button" id="open" href="#">In der App öffnen</a>
+    <p>Oder gib in der App unter „Duell“ diesen Code ein:</p>
+    <p class="code" id="code"></p>
+  </section>
+  <section id="plain">
+    <h2>Duelle unter Freunden</h2>
+    <p>Hier fehlt ein Duell. Öffne den vollständigen Link, den dir dein Freund geschickt hat.</p>
+  </section>
+  <p>Word Sandwich ist ein deutsches Wortspiel für Android: Du bekommst einen Anfangs- und einen Endbuchstaben und suchst Wörter, die genau so beginnen und enden.</p>
+  <p class="note">Die App gibt es noch nicht zum Herunterladen. Frag deinen Freund danach.</p>
+</main>
+<script>
+  // The part after # stays in the browser; it is only handed to the app.
+  function update() {
+    const valid = /^#[2-9A-HJ-NP-Z]{5}-[2-9A-HJ-NP-Z]{5}$/.test(location.hash);
+    document.getElementById('duel').hidden = !valid;
+    document.getElementById('plain').hidden = valid;
+    if (!valid) return;
+    document.getElementById('open').href = 'wordsandwich://duell' + location.hash;
+    document.getElementById('code').textContent = location.hash.slice(1);
+  }
+  addEventListener('hashchange', update);
+  update();
+</script>
+</body>
+</html>
