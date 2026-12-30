@@ -37,30 +37,54 @@
 <main>
   <h1>Word Sandwich</h1>
   <div class="tiles" aria-hidden="true"><span class="tile">?</span>•••<span class="tile">?</span></div>
-  <section id="duel" hidden>
+  <section data-show="duel" lang="de" hidden>
     <h2>Du wurdest herausgefordert!</h2>
     <p>Finde in 60 Sekunden mehr Wörter mit denselben Buchstaben als dein Freund.</p>
-    <a class="button" id="open" href="#">In der App öffnen</a>
+    <a class="button" href="#">In der App öffnen</a>
     <p>Oder gib in der App unter „Duell“ diesen Code ein:</p>
-    <p class="code" id="code"></p>
+    <p class="code"></p>
   </section>
-  <section id="plain">
+  <section data-show="plain" lang="de">
     <h2>Duelle unter Freunden</h2>
     <p>Hier fehlt ein Duell. Öffne den vollständigen Link, den dir dein Freund geschickt hat.</p>
   </section>
-  <p>Word Sandwich ist ein deutsches Wortspiel für Android: Du bekommst einen Anfangs- und einen Endbuchstaben und suchst Wörter, die genau so beginnen und enden.</p>
-  <p class="note">Die App gibt es noch nicht zum Herunterladen. Frag deinen Freund danach.</p>
-  <p class="note"><a href="/datenschutz/">Datenschutzerklärung</a></p>
+  <section lang="de">
+    <p>Word Sandwich ist ein Wortspiel für Android: Du bekommst einen Anfangs- und einen Endbuchstaben und suchst Wörter, die genau so beginnen und enden.</p>
+    <p class="note">Die App gibt es noch nicht zum Herunterladen. Frag deinen Freund danach.</p>
+    <p class="note"><a href="/datenschutz/">Datenschutzerklärung</a></p>
+  </section>
+  <section data-show="duel" lang="en" hidden>
+    <h2>You’ve been challenged!</h2>
+    <p>Find more words than your friend in 60 seconds, with the same letters.</p>
+    <a class="button" href="#">Open in the App</a>
+    <p>Or enter this code in the app under “Duel”:</p>
+    <p class="code"></p>
+  </section>
+  <section data-show="plain" lang="en" hidden>
+    <h2>Duels with Friends</h2>
+    <p>There is no duel here. Open the complete link your friend sent you.</p>
+  </section>
+  <section lang="en" hidden>
+    <p>Word Sandwich is a word game for Android: you get a first and a last letter and look for words that start and end with them.</p>
+    <p class="note">The app can’t be downloaded yet. Ask your friend about it.</p>
+    <p class="note"><a href="/datenschutz/#english">Privacy policy</a></p>
+  </section>
 </main>
 <script>
+  // Like the app: German where the browser prefers it to English, otherwise English.
+  const language = navigator.languages.map(l => l.slice(0, 2)).find(l => l === 'de' || l === 'en') || 'en';
+  document.documentElement.lang = language;
+  if (language === 'en') document.title = 'Word Sandwich: Duel';
   // The part after # stays in the browser; it is only handed to the app.
   function update() {
     const valid = /^#[2-9A-HJ-NP-Z]{5}-[2-9A-HJ-NP-Z]{5}$/.test(location.hash);
-    document.getElementById('duel').hidden = !valid;
-    document.getElementById('plain').hidden = valid;
+    for (const section of document.querySelectorAll('section')) {
+      const show = section.dataset.show;
+      section.hidden = section.lang !== language || (show !== undefined && show !== (valid ? 'duel' : 'plain'));
+    }
     if (!valid) return;
-    document.getElementById('open').href = 'wordsandwich://duell' + location.hash;
-    document.getElementById('code').textContent = location.hash.slice(1);
+    for (const link of document.querySelectorAll('.button')) link.href = 'wordsandwich://duell' + location.hash;
+    for (const code of document.querySelectorAll('.code')) code.textContent = location.hash.slice(1);
   }
   addEventListener('hashchange', update);
   update();

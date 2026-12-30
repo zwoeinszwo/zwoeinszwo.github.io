@@ -13,6 +13,7 @@
     font: 1.0625rem/1.6 system-ui, sans-serif; overflow-wrap: break-word;
   }
   main { max-width: 44rem; margin: 0 auto; }
+  main + main { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #2a3a48; }
   h1 { margin: 0 0 1rem; color: var(--mint); font-size: 1.75rem; line-height: 1.25; hyphens: auto; }
   h2 { margin: 2.5rem 0 .5rem; font-size: 1.375rem; line-height: 1.3; }
   p, ul, table, address { margin: 0 0 1rem; }
@@ -26,9 +27,10 @@
 </style>
 </head>
 <body>
-<main>
+<main id="deutsch">
+  <p><a href="#english" lang="en">Read this in English</a></p>
   <h1>Datenschutzerklärung für Word Sandwich</h1>
-  <p>Stand: 30. Dezember 2026</p>
+  <p>Stand: 31. Dezember 2026</p>
   <p>Diese Erklärung gilt für die Android-App „Word Sandwich“ und die Webseiten dazu unter zwoeinszwo.github.io.
     Wer dafür verantwortlich ist und wie du mich erreichst, steht <a href="#verantwortlich">weiter unten</a>.</p>
 
@@ -42,8 +44,8 @@
   </ul>
 
   <h2>Daten auf deinem Gerät</h2>
-  <p>Bestwerte, Ergebnisse von Dailys und Duellen mit den gefundenen Wörtern sowie deine Einstellungen für Musik, Sound und
-    Vibration speichert die App auf deinem Gerät. Ich habe darauf keinen Zugriff. Du löschst sie, indem du die App-Daten in
+  <p>Bestwerte, Ergebnisse von Dailys und Duellen mit den gefundenen Wörtern sowie deine Einstellungen, zum Beispiel für
+    Sprache, Musik, Sound und Vibration, speichert die App auf deinem Gerät. Ich habe darauf keinen Zugriff. Du löschst sie, indem du die App-Daten in
     den Android-Einstellungen löschst.</p>
   <p>Ist auf deinem Gerät die Android-Sicherung eingeschaltet, kann Android diese Daten in deinem Google-Konto
     sichern oder auf ein neues Gerät übertragen. Das steuerst du in den Android-Einstellungen. Dafür gilt die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
@@ -95,7 +97,7 @@
 
   <h2>Duelle</h2>
   <p>Ein Duell läuft nicht über die Bestenlisten. Der Code, den du mit einem Link verschickst, enthält eine zufällige Kennung, die beiden
-    Buchstaben, deine Punkte und die Anzahl deiner Wörter, aber keinen Namen. Wem du ihn über welche App schickst,
+    Buchstaben, die Sprache des Spiels, deine Punkte und die Anzahl deiner Wörter, aber keinen Namen. Wem du ihn über welche App schickst,
     entscheidest du.</p>
   <p>Öffnet sich der Link im Browser statt in der App, wird eine Webseite bei GitHub Pages geladen. Die Daten des Duells
     bleiben dabei im Browser. Auch diese Datenschutzerklärung liegt bei GitHub Pages. GitHub erfasst beim Aufruf die
@@ -110,7 +112,7 @@
     <tr><th scope="col">Daten</th><th scope="col">Wozu</th></tr>
     <tr><td>Zufällige Kennung</td><td>Duelle dir zuordnen</td></tr>
     <tr><td>Punkte und Anzahl deiner Wörter</td><td>Duell entscheiden</td></tr>
-    <tr><td>Buchstaben, Beginn und Stand des Duells</td><td>Duell durchführen und Fristen einhalten</td></tr>
+    <tr><td>Buchstaben, Sprache des Spiels, Beginn und Stand des Duells</td><td>Duell durchführen und Fristen einhalten</td></tr>
     <tr><td>IP-Adresse und technische Angaben zu Gerät und App, zum Beispiel Modell, Android-Version und der Store, aus dem die App stammt</td><td>Verbindung zu Google, Schutz vor Missbrauch, Verbesserung von Firebase</td></tr>
   </table>
   <p>Deine gefundenen Wörter sendet die App nicht. <strong>Dein Gegner</strong> sieht in der App nur deine Punkte und die Anzahl deiner Wörter,
@@ -175,6 +177,144 @@
 
   <h2>Änderungen</h2>
   <p>Ändert sich die App oder die Rechtslage, passe ich diese Erklärung an. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+</main>
+
+<main id="english" lang="en">
+  <h1>Privacy Policy for Word Sandwich</h1>
+  <p>Last updated: 31 December 2026. This is a translation of the <a href="#deutsch">German version</a>.</p>
+  <p>This policy applies to the Android app “Word Sandwich” and its web pages at zwoeinszwo.github.io.
+    Who is responsible and how to reach me is <a href="#controller">further below</a>.</p>
+
+  <h2>The most important points</h2>
+  <ul>
+    <li>You can play without an account. Your results then stay on your device.</li>
+    <li>The leaderboards run on Google Play Games. If you are signed in there, your scores are sent to Google.</li>
+    <li>Online duels run on Google Firebase, with a random identifier instead of a name, and only once you tap “Find Opponent”.</li>
+    <li>The app shows ads from Google AdMob. In the EU it asks for your consent first. A one-time purchase on Google Play turns the ads off.</li>
+    <li>I do not analyse how you play.</li>
+  </ul>
+
+  <h2>Data on your device</h2>
+  <p>The app stores your best scores, the results of Dailies and duels with the words you found, and your settings, for example for
+    language, music, sound and vibration, on your device. I have no access to them. You delete them by clearing the app’s data in the Android settings.</p>
+  <p>If Android backup is switched on, Android may save this data in your Google account or transfer it to a new device. You control
+    this in the Android settings. The <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> applies to it.</p>
+
+  <h2>Leaderboards with Google Play Games</h2>
+  <p>The leaderboards are provided by Google Play Games. If you have a Play Games profile, Google signs you in automatically when the
+    app starts, depending on your Play Games settings. If you have none, Google only asks you when you open a leaderboard. You can
+    decline and still play everything.</p>
+  <table>
+    <tr><th scope="col">Data</th><th scope="col">Purpose</th></tr>
+    <tr><td>Play Games profile (player name, picture, identifier)</td><td>Sign-in and display in the leaderboards</td></tr>
+    <tr><td>Score and mode at the end of a round; in Endless mode the total of all your points</td><td>Leaderboards</td></tr>
+    <tr><td>Usage and diagnostic data of Google Play Games</td><td>used by Google to keep the service stable and improve it; may also be collected without signing in</td></tr>
+  </table>
+  <p>If you are signed in, the app sends the points from the Daily, the 60-second rounds, Fixed Length and Endless.
+    It does not send the words you found. Duels and replayed Dailies do not count for the leaderboards.</p>
+  <p><strong>Who can see you</strong> is set in your Play Games profile. If it is public, everyone can see your player name, your rank and your points.</p>
+  <p><strong>The legal basis</strong> is Art. 6(1)(b) GDPR: the data is necessary to provide the leaderboards to you.
+    The <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> applies to processing by Google.</p>
+
+  <h2>Ads with Google AdMob</h2>
+  <p>After a round the app shows an ad from Google AdMob. When the app starts, a form by Google asks for your consent if that is
+    required where you are. The app stores your choice on your device. Only then does it load ads.</p>
+  <table>
+    <tr><th scope="col">Data</th><th scope="col">Purpose</th></tr>
+    <tr><td>IP address and the approximate location derived from it</td><td>Delivering ads, preventing fraud</td></tr>
+    <tr><td>Advertising ID and, where applicable, identifiers of the accounts signed in on the device</td><td>Selecting ads, limiting how often they appear and measuring their success</td></tr>
+    <tr><td>App set ID (shared identifier for all apps by the same developer on your device)</td><td>Analytics and fraud prevention, not for personalised ads</td></tr>
+    <tr><td>Use of the app and the ads, for example app launches, taps and videos watched</td><td>Billing, measurement and analytics</td></tr>
+    <tr><td>Diagnostic data, for example launch time, crashes and energy use</td><td>Finding errors and improving the service</td></tr>
+  </table>
+  <p>The data goes to Google and, depending on your choice, to the advertising partners named in the form. Google and these partners may
+    use cookies, web beacons, IP addresses and other identifiers to store and read data on your device.
+    <a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses data from apps</a>.</p>
+  <p><strong>The legal basis</strong> is your consent (Art. 6(1)(a) GDPR, Section 25(1) of the German TDDDG). Some advertising partners may rely on
+    a legitimate interest (point (f)); you can object to that in the form. You can change or withdraw your consent at any time in the
+    settings of the app with the shield symbol (“Ad privacy”). You can delete the advertising ID in the Android settings.</p>
+
+  <h2>Purchases, codes and updates with Google Play</h2>
+  <p>If you buy the ad-free version or redeem a code for it, Google Play handles this. I do not see your payment details, but Google shows
+    me an overview of the orders. The app asks Google Play whether you are ad-free and remembers this on your device. When it starts,
+    it also asks whether there is a new version.</p>
+  <p><strong>The legal basis</strong> is Art. 6(1)(b) GDPR: this is necessary to fulfil the purchase and to provide the app.
+    The <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> applies to processing by Google.</p>
+
+  <h2>Duels</h2>
+  <p>A duel does not use the leaderboards. The code you send with a link contains a random identifier, the two letters, the language of the game,
+    your points and the number of your words, but no name. You decide who you send it to and with which app.</p>
+  <p>If the link opens in the browser instead of the app, a web page on GitHub Pages is loaded. The data of the duel stays in the browser.
+    This privacy policy is also hosted on GitHub Pages. GitHub records the IP address when a page is opened and stores it for security
+    purposes. The pages themselves set no cookies and contain no analytics services. The legal basis is Art. 6(1)(f) GDPR; my legitimate
+    interest is that duel links also work without the app and that this policy is publicly available.</p>
+
+  <h2>Online duels</h2>
+  <p>For duels against random opponents the app uses Google Firebase. Only when you tap “Find Opponent” for the first time does Firebase
+    create a random identifier for you. The app does not ask for a name, email address or password.</p>
+  <table>
+    <tr><th scope="col">Data</th><th scope="col">Purpose</th></tr>
+    <tr><td>Random identifier</td><td>Assigning duels to you</td></tr>
+    <tr><td>Points and number of your words</td><td>Deciding the duel</td></tr>
+    <tr><td>Letters, language of the game, start and state of the duel</td><td>Running the duel and keeping time limits</td></tr>
+    <tr><td>IP address and technical details of device and app, for example model, Android version and the store the app came from</td><td>Connection to Google, protection against abuse, improving Firebase</td></tr>
+  </table>
+  <p>The app does not send the words you found. In the app, <strong>your opponent</strong> sees only your points and the number of your words, and only after playing.</p>
+  <p>The duels are stored in a database in Frankfurt am Main, Germany. The identifier is managed by Firebase Authentication in the USA.</p>
+  <p><strong>The legal basis</strong> is Art. 6(1)(b) GDPR: the data is necessary to run the duel you start.
+    More at <a href="https://firebase.google.com/support/privacy?hl=en">Privacy in Firebase</a>.</p>
+
+  <h2>How data is protected</h2>
+  <p>The app transfers data only in encrypted form (HTTPS/TLS). Firebase also stores the duels and your identifier encrypted. Access rules in
+    the database make sure that only the players of a duel can read its points, and only after they have played. I do not sell data.</p>
+
+  <h2 id="controller">Controller</h2>
+  <address>
+    Benjamin Abt (on Google Play: ZwoEinsZwo)<br>
+    Konrad-Adenauer-Allee 67<br>
+    68519 Viernheim<br>
+    Germany<br>
+    Email: <a href="mailto:zwoeinszwodesigns@gmail.com">zwoeinszwodesigns@gmail.com</a>
+  </address>
+  <p>You can send all questions and requests about privacy to this address.</p>
+
+  <h2>Who receives data</h2>
+  <ul>
+    <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Ireland, runs Google Play, Google Play Games, AdMob and Firebase. For Firebase, Google processes the data on my behalf. Data may be transferred to Google LLC in the USA. <a href="https://policies.google.com/privacy?hl=en">Privacy at Google</a></li>
+    <li><strong>GitHub, Inc.</strong>, USA, hosts the web pages. Data may be transferred to the USA. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Privacy at GitHub</a></li>
+    <li><strong>Other players</strong> see your player name, rank and points in the leaderboards if your profile allows it. Your opponent in an online duel sees your points and the number of your words.</li>
+  </ul>
+  <p><strong>Transfer to the USA:</strong> Google LLC and GitHub, Inc. are certified under the EU-US Data Privacy Framework. The European Commission
+    has found an adequate level of data protection for certified companies (Art. 45 GDPR). The
+    <a href="https://www.dataprivacyframework.gov/list">list of certified companies</a> is public.</p>
+  <p>Otherwise I only pass on data if I am legally required to.</p>
+
+  <h2>How long data is kept</h2>
+  <p>The data on your device stays until you delete it or uninstall the app. Your points on Google Play Games stay until you delete them there or
+    I shut down the leaderboards. The app automatically deletes online duels older than 31 days as soon as players search for an opponent again.
+    Your identifier stays until you delete it; Google then also removes it from its backups within 180 days. Google keeps IP addresses from
+    signing in for a few weeks. I delete emails to me once your request is settled and no legal duty to keep them applies.</p>
+
+  <h2 id="delete">Deleting data</h2>
+  <p>You delete your game data at Google in your <a href="https://play.google.com/games/profile">Play Games profile</a>, for Word Sandwich alone or
+    for all games. If you only uninstall the app, it stays there.</p>
+  <p>You delete your identifier for online duels in the settings of the app with the bin symbol (“Delete online data”). Your previous duels are then
+    no longer linked to any device and are deleted as described above.</p>
+  <p><strong>Without the app:</strong> if you have already uninstalled Word Sandwich, write to
+    <a href="mailto:zwoeinszwodesigns@gmail.com?subject=Word%20Sandwich%3A%20Delete%20online%20data">zwoeinszwodesigns@gmail.com</a>
+    with the subject “Word Sandwich: Delete online data”. Your identifier contains no name. So that I can find it, please tell me the letters of one
+    of your online duels, your points and roughly when you played it. I will then delete the identifier and its duels.</p>
+
+  <h2>Your rights</h2>
+  <p>Under the GDPR you have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18)
+    and data portability (Art. 20). To use them, write to the <a href="#controller">address above</a>.</p>
+  <p><strong>Right to object (Art. 21 GDPR):</strong> where I process data based on my legitimate interest, you can object at any time on grounds
+    relating to your particular situation.</p>
+  <p>You can also lodge a complaint with a data protection supervisory authority, for example where you live. The German Federal Commissioner
+    for Data Protection and Freedom of Information keeps a <a href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html">list of the German authorities</a>.</p>
+
+  <h2>Changes</h2>
+  <p>If the app or the law changes, I will update this policy. The version published here applies.</p>
 </main>
 </body>
 </html>
