@@ -74,7 +74,7 @@
   <ul>
     <li>Du kannst ohne Konto spielen. Deine Ergebnisse bleiben dann auf deinem Gerät.</li>
     <li>Die Bestenlisten laufen über Google Play Games. Bist du dort angemeldet, gehen deine Punktzahlen an Google.</li>
-    <li>Online-Duelle laufen über Google Firebase, mit einer zufälligen Kennung statt eines Namens und erst, wenn du „Gegner suchen“ antippst.</li>
+    <li>Online-Duelle und die Bestenlisten der Duelle laufen über Google Firebase, mit einer zufälligen Kennung. Deinen Namen sehen andere dort erst, wenn du bei den Bestenlisten „Mitmachen“ antippst.</li>
     <li>Die App zeigt Werbung von Google AdMob. In der EU fragt sie dich vorher nach deiner Einwilligung. Mit einem Einmalkauf bei Google Play schaltest du die Werbung ab.</li>
     <li>Ich selbst werte dein Spielverhalten nicht aus.</li>
   </ul>
@@ -99,7 +99,7 @@
   </table>
   <p>Bist du angemeldet, sendet die App die Punkte aus dem Daily, den 60-Sekunden-Runden, der festen Länge und dem Modus Endlos,
     bei den letzten beiden auch deine Wörter pro Minute.
-    Deine gefundenen Wörter sendet sie nicht. Duelle und nachgespielte Dailys zählen nicht für die Bestenlisten.</p>
+    Deine gefundenen Wörter sendet sie nicht. Nachgespielte Dailys zählen nicht. Duelle haben <strong>eigene Bestenlisten</strong> ohne Play Games, siehe unten.</p>
   <p><strong>Freunde:</strong> Schaltest du die Bestenlisten auf Freunde um, bittet Google dich, deine Freundesliste für das Spiel freizugeben. Gibst du
     sie frei, zeigt dir die App Spielername, Platz und Ergebnis deiner Freunde. Sie speichert die Liste nicht, und ich bekomme sie nicht. Ohne Freigabe
     kannst du alles andere nutzen. In den Einstellungen von Google Play Games nimmst du die Freigabe zurück.</p>
@@ -137,7 +137,7 @@
     bereitzustellen. Für die Verarbeitung durch Google gilt die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
 
   <h2>Duelle</h2>
-  <p>Ein Duell läuft nicht über die Bestenlisten. Der Code, den du mit einem Link verschickst, enthält eine zufällige Kennung, die beiden
+  <p>Der Code, den du mit einem Link verschickst, enthält eine zufällige Kennung, die beiden
     Buchstaben, die Sprache des Spiels, deine Punkte und die Anzahl deiner Wörter, aber keinen Namen. Wem du ihn über welche App schickst,
     entscheidest du.</p>
   <p>Öffnet sich der Link im Browser statt in der App, wird eine Webseite bei GitHub Pages geladen. Die Daten des Duells
@@ -147,8 +147,8 @@
     ohne installierte App funktionieren und diese Erklärung öffentlich abrufbar ist.</p>
 
   <h2>Online-Duell</h2>
-  <p>Für Duelle gegen zufällige Gegner nutzt die App Google Firebase. Erst wenn du zum ersten Mal „Gegner suchen“ antippst,
-    legt Firebase eine zufällige Kennung für dich an. Namen, E-Mail-Adresse oder Passwort fragt die App nicht ab.</p>
+  <p>Für Duelle gegen zufällige Gegner nutzt die App Google Firebase. Wenn du zum ersten Mal „Gegner suchen“ antippst,
+    legt Firebase eine zufällige Kennung für dich an, falls es noch keine gibt. Namen, E-Mail-Adresse oder Passwort fragt die App nicht ab.</p>
   <table>
     <tr><th scope="col">Daten</th><th scope="col">Wozu</th></tr>
     <tr><td>Zufällige Kennung</td><td>Duelle dir zuordnen</td></tr>
@@ -161,6 +161,17 @@
   <p>Die Duelle liegen in einer Datenbank in Frankfurt am Main. Die Kennung verwaltet Firebase Authentication in den USA.</p>
   <p><strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 Buchst. b DSGVO: Die Daten sind nötig, um das Duell durchzuführen, das du startest.
     Mehr dazu unter <a href="https://firebase.google.com/support/privacy?hl=de">Datenschutz bei Firebase</a>.</p>
+
+  <h2>Bestenlisten der Duelle</h2>
+  <p>Alle beendeten Duelle zählt die App auf deinem Gerät zusammen: die Punktedifferenz und Siege minus Niederlagen, für Freunde und Online getrennt. Nach einem Duell mit einem Freund sendet sie außerdem deine Punkte an Google Firebase, damit es auch bei deinem Freund zählt. Dafür und zum Anzeigen dieser Bestenlisten legt Firebase dieselbe zufällige Kennung an wie beim Online-Duell.</p>
+  <table>
+    <tr><th scope="col">Daten</th><th scope="col">Wozu</th></tr>
+    <tr><td>Code eines Duells mit einem Freund und deine Punkte</td><td>Das Duell bei deinem Freund zählen</td></tr>
+    <tr><td>Dein Name aus Google Play Games, deine zufällige Kennung und deine Summen, nur wenn du „Mitmachen“ antippst</td><td>Bestenlisten der Duelle</td></tr>
+  </table>
+  <p><strong>Wer dich sieht:</strong> Erst wenn du „Mitmachen“ antippst, sehen alle Spieler deinen Namen, deinen Platz und deine Summen, auch wenn dein Play-Games-Profil nicht öffentlich ist. Dein Eintrag erscheint nicht vorher.</p>
+  <p><strong>Speicherdauer:</strong> Die Punkte eines Duells mit einem Freund sind nach 30 Tagen zum Löschen vorgesehen, dein Eintrag nach einem Jahr ohne neues Duell. Beides löscht die App automatisch, sobald andere Spieler Duelle spielen. Mit „Online-Daten löschen“ in den Einstellungen entfernst du deinen Eintrag sofort.</p>
+  <p><strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 Buchst. b DSGVO: Die Daten sind nötig, um das Duell für beide zu zählen und dich in die Listen aufzunehmen, bei denen du mitmachst.</p>
 
   <h2>Wie Daten geschützt werden</h2>
   <p>Die App überträgt Daten nur verschlüsselt (HTTPS/TLS). Firebase speichert die Duelle und deine Kennung ebenfalls verschlüsselt.
@@ -231,7 +242,7 @@
   <ul>
     <li>You can play without an account. Your results then stay on your device.</li>
     <li>The leaderboards run on Google Play Games. If you are signed in there, your scores are sent to Google.</li>
-    <li>Online duels run on Google Firebase, with a random identifier instead of a name, and only once you tap “Find Opponent”.</li>
+    <li>Online duels and the leaderboards of the duels run on Google Firebase, with a random identifier. Others see your name there only once you tap “Join” in the leaderboards.</li>
     <li>The app shows ads from Google AdMob. In the EU it asks for your consent first. A one-time purchase on Google Play turns the ads off.</li>
     <li>I do not analyse how you play.</li>
   </ul>
@@ -255,7 +266,7 @@
   </table>
   <p>If you are signed in, the app sends the points from the Daily, the 60-second rounds, Fixed Length and Endless,
     and for the last two also your words per minute.
-    It does not send the words you found. Duels and replayed Dailies do not count for the leaderboards.</p>
+    It does not send the words you found. Replayed Dailies do not count. Duels have <strong>leaderboards of their own</strong> without Play Games, see below.</p>
   <p><strong>Friends:</strong> If you switch the leaderboards to friends, Google asks you to share your friends list with the game. If you do, the app
     shows you the player name, rank and result of your friends. It does not store the list, and I do not receive it. Without sharing it you can use
     everything else. You can withdraw access in the Google Play Games settings.</p>
@@ -289,7 +300,7 @@
     The <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> applies to processing by Google.</p>
 
   <h2>Duels</h2>
-  <p>A duel does not use the leaderboards. The code you send with a link contains a random identifier, the two letters, the language of the game,
+  <p>The code you send with a link contains a random identifier, the two letters, the language of the game,
     your points and the number of your words, but no name. You decide who you send it to and with which app.</p>
   <p>If the link opens in the browser instead of the app, a web page on GitHub Pages is loaded. The data of the duel stays in the browser.
     This privacy policy is also hosted on GitHub Pages. GitHub records the IP address when a page is opened and stores it for security
@@ -297,8 +308,8 @@
     interest is that duel links also work without the app and that this policy is publicly available.</p>
 
   <h2>Online duels</h2>
-  <p>For duels against random opponents the app uses Google Firebase. Only when you tap “Find Opponent” for the first time does Firebase
-    create a random identifier for you. The app does not ask for a name, email address or password.</p>
+  <p>For duels against random opponents the app uses Google Firebase. When you tap “Find Opponent” for the first time, Firebase
+    creates a random identifier for you, unless there already is one. The app does not ask for a name, email address or password.</p>
   <table>
     <tr><th scope="col">Data</th><th scope="col">Purpose</th></tr>
     <tr><td>Random identifier</td><td>Assigning duels to you</td></tr>
@@ -310,6 +321,17 @@
   <p>The duels are stored in a database in Frankfurt am Main, Germany. The identifier is managed by Firebase Authentication in the USA.</p>
   <p><strong>The legal basis</strong> is Art. 6(1)(b) GDPR: the data is necessary to run the duel you start.
     More at <a href="https://firebase.google.com/support/privacy?hl=en">Privacy in Firebase</a>.</p>
+
+  <h2>Leaderboards of the duels</h2>
+  <p>The app adds up all finished duels on your device: the point difference and wins minus losses, separately for friends and online. After a duel with a friend it also sends your points to Google Firebase, so that the duel counts for your friend too. For this and to show these leaderboards, Firebase creates the same random identifier as for online duels.</p>
+  <table>
+    <tr><th scope="col">Data</th><th scope="col">Purpose</th></tr>
+    <tr><td>Code of a duel with a friend and your points</td><td>Counting the duel for your friend</td></tr>
+    <tr><td>Your name from Google Play Games, your random identifier and your totals, only if you tap “Join”</td><td>Leaderboards of the duels</td></tr>
+  </table>
+  <p><strong>Who can see you:</strong> Only once you tap “Join” can all players see your name, your rank and your totals, even if your Play Games profile is not public. Your entry does not appear before that.</p>
+  <p><strong>How long:</strong> The points of a duel with a friend are due for deletion after 30 days, your entry after a year without a new duel. The app deletes both automatically as soon as other players play duels. “Delete online data” in the settings removes your entry at once.</p>
+  <p><strong>The legal basis</strong> is Art. 6(1)(b) GDPR: the data is necessary to count the duel for both players and to include you in the leaderboards you join.</p>
 
   <h2>How data is protected</h2>
   <p>The app transfers data only in encrypted form (HTTPS/TLS). Firebase also stores the duels and your identifier encrypted. Access rules in
@@ -375,7 +397,7 @@
   <ul>
     <li>Puedes jugar sin cuenta. En ese caso, tus resultados se quedan en tu dispositivo.</li>
     <li>Las clasificaciones funcionan con Google Play Juegos. Si has iniciado sesión allí, tus puntuaciones se envían a Google.</li>
-    <li>Los duelos en línea funcionan con Google Firebase, con un identificador aleatorio en lugar de un nombre y solo cuando tocas «Buscar rival».</li>
+    <li>Los duelos en línea y las clasificaciones de los duelos funcionan con Google Firebase, con un identificador aleatorio. Los demás solo ven allí tu nombre cuando tocas «Participar» en las clasificaciones.</li>
     <li>La app muestra anuncios de Google AdMob. En la UE te pide antes tu consentimiento. Con una compra única en Google Play desactivas los anuncios.</li>
     <li>Yo no analizo cómo juegas.</li>
   </ul>
@@ -399,7 +421,7 @@
   </table>
   <p>Si has iniciado sesión, la app envía los puntos del reto diario, de las partidas de 60 segundos, de Longitud fija y de Sin fin,
     y en los dos últimos también tus palabras por minuto.
-    No envía las palabras que has encontrado. Los duelos y los retos diarios repetidos no cuentan para las clasificaciones.</p>
+    No envía las palabras que has encontrado. Los retos diarios repetidos no cuentan. Los duelos tienen <strong>clasificaciones propias</strong> sin Play Juegos, ver más abajo.</p>
   <p><strong>Amigos:</strong> si cambias las clasificaciones a amigos, Google te pide que compartas tu lista de amigos con el juego. Si lo haces, la app
     te muestra el nombre de jugador, el puesto y el resultado de tus amigos. No guarda la lista y yo no la recibo. Sin compartirla puedes usar todo lo
     demás. Puedes retirar el acceso en los ajustes de Google Play Juegos.</p>
@@ -434,7 +456,7 @@
     Al tratamiento por parte de Google se le aplica la <a href="https://policies.google.com/privacy?hl=es">Política de Privacidad de Google</a>.</p>
 
   <h2>Duelos</h2>
-  <p>Un duelo no usa las clasificaciones. El código que envías con un enlace contiene un identificador aleatorio, las dos letras, el idioma del
+  <p>El código que envías con un enlace contiene un identificador aleatorio, las dos letras, el idioma del
     juego, tus puntos y el número de tus palabras, pero ningún nombre. Tú decides a quién se lo envías y con qué app.</p>
   <p>Si el enlace se abre en el navegador en lugar de en la app, se carga una página web en GitHub Pages. Los datos del duelo se quedan en el
     navegador. Esta política de privacidad también está en GitHub Pages. GitHub registra la dirección IP al abrir una página y la guarda por
@@ -442,8 +464,8 @@
     interés legítimo es que los enlaces de duelo funcionen también sin la app y que esta política esté disponible públicamente.</p>
 
   <h2>Duelo en línea</h2>
-  <p>Para los duelos contra rivales al azar, la app usa Google Firebase. Solo cuando tocas «Buscar rival» por primera vez, Firebase crea un
-    identificador aleatorio para ti. La app no te pide nombre, correo electrónico ni contraseña.</p>
+  <p>Para los duelos contra rivales al azar, la app usa Google Firebase. Cuando tocas «Buscar rival» por primera vez, Firebase crea un
+    identificador aleatorio para ti, si aún no existe. La app no te pide nombre, correo electrónico ni contraseña.</p>
   <table>
     <tr><th scope="col">Datos</th><th scope="col">Para qué</th></tr>
     <tr><td>Identificador aleatorio</td><td>Asignarte los duelos</td></tr>
@@ -455,6 +477,17 @@
   <p>Los duelos se guardan en una base de datos en Fráncfort del Meno (Alemania). El identificador lo gestiona Firebase Authentication en EE. UU.</p>
   <p><strong>La base jurídica</strong> es el art. 6, apdo. 1, letra b) del RGPD: los datos son necesarios para realizar el duelo que inicias.
     Más información en <a href="https://firebase.google.com/support/privacy?hl=es">Privacidad en Firebase</a>.</p>
+
+  <h2>Clasificaciones de los duelos</h2>
+  <p>La app suma en tu dispositivo todos los duelos terminados: la diferencia de puntos y las victorias menos las derrotas, por separado para amigos y en línea. Después de un duelo con un amigo, además envía tus puntos a Google Firebase para que el duelo también cuente para tu amigo. Para ello y para mostrar estas clasificaciones, Firebase crea el mismo identificador aleatorio que en el duelo en línea.</p>
+  <table>
+    <tr><th scope="col">Datos</th><th scope="col">Para qué</th></tr>
+    <tr><td>Código de un duelo con un amigo y tus puntos</td><td>Contar el duelo para tu amigo</td></tr>
+    <tr><td>Tu nombre de Google Play Juegos, tu identificador aleatorio y tus totales, solo si tocas «Participar»</td><td>Clasificaciones de los duelos</td></tr>
+  </table>
+  <p><strong>Quién puede verte:</strong> solo cuando tocas «Participar», todos los jugadores ven tu nombre, tu puesto y tus totales, aunque tu perfil de Play Juegos no sea público. Tu entrada no aparece antes.</p>
+  <p><strong>Conservación:</strong> los puntos de un duelo con un amigo quedan pendientes de eliminación a los 30 días, y tu entrada, tras un año sin un duelo nuevo. La app elimina ambas cosas automáticamente en cuanto otros jugadores juegan duelos. Con «Eliminar datos en línea» en los ajustes quitas tu entrada de inmediato.</p>
+  <p><strong>La base jurídica</strong> es el art. 6, apdo. 1, letra b) del RGPD: los datos son necesarios para contar el duelo para ambos e incluirte en las clasificaciones en las que participas.</p>
 
   <h2>Cómo se protegen los datos</h2>
   <p>La app transmite datos solo de forma cifrada (HTTPS/TLS). Firebase también guarda cifrados los duelos y tu identificador. Las reglas de acceso
@@ -521,7 +554,7 @@
   <ul>
     <li>Você pode jogar sem conta. Nesse caso, seus resultados ficam no seu aparelho.</li>
     <li>Os rankings funcionam com o Google Play Games. Se você estiver conectado lá, suas pontuações são enviadas ao Google.</li>
-    <li>Os duelos online funcionam com o Google Firebase, com um identificador aleatório em vez de um nome e só quando você toca em “Procurar adversário”.</li>
+    <li>Os duelos online e os rankings dos duelos funcionam com o Google Firebase, com um identificador aleatório. Os outros só veem seu nome lá quando você toca em “Participar” nos rankings.</li>
     <li>O app mostra anúncios do Google AdMob. Na UE, ele pede antes o seu consentimento. Com uma compra única no Google Play você desativa os anúncios.</li>
     <li>Eu não analiso como você joga.</li>
   </ul>
@@ -546,7 +579,7 @@
   </table>
   <p>Se você estiver conectado, o app envia os pontos do desafio diário, das partidas de 60 segundos, do Tamanho fixo e do Sem fim,
     e nos dois últimos também suas palavras por minuto.
-    Ele não envia as palavras que você encontrou. Duelos e desafios diários repetidos não contam para os rankings.</p>
+    Ele não envia as palavras que você encontrou. Desafios diários repetidos não contam. Os duelos têm <strong>rankings próprios</strong> sem o Play Games, veja abaixo.</p>
   <p><strong>Amigos:</strong> se você mudar os rankings para amigos, o Google pede que você compartilhe sua lista de amigos com o jogo. Se você fizer isso, o
     app mostra o nome de jogador, a posição e o resultado dos seus amigos. Ele não guarda a lista, e eu não a recebo. Sem compartilhá-la, você pode usar
     todo o resto. Você pode retirar o acesso nas configurações do Google Play Games.</p>
@@ -581,7 +614,7 @@
     Para o tratamento pelo Google, vale a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>.</p>
 
   <h2>Duelos</h2>
-  <p>Um duelo não usa os rankings. O código que você envia com um link contém um identificador aleatório, as duas letras, o idioma do jogo, seus
+  <p>O código que você envia com um link contém um identificador aleatório, as duas letras, o idioma do jogo, seus
     pontos e o número das suas palavras, mas nenhum nome. Você decide para quem e com qual app o envia.</p>
   <p>Se o link abrir no navegador em vez de no app, é carregada uma página no GitHub Pages. Os dados do duelo ficam no navegador. Esta Política de
     Privacidade também está no GitHub Pages. O GitHub registra o endereço IP quando uma página é aberta e o guarda por motivos de segurança. As
@@ -589,8 +622,8 @@
     funcionem também sem o app e que esta política esteja disponível publicamente.</p>
 
   <h2>Duelo online</h2>
-  <p>Para duelos contra adversários aleatórios, o app usa o Google Firebase. Só quando você toca em “Procurar adversário” pela primeira vez, o
-    Firebase cria um identificador aleatório para você. O app não pede nome, e-mail nem senha.</p>
+  <p>Para duelos contra adversários aleatórios, o app usa o Google Firebase. Quando você toca em “Procurar adversário” pela primeira vez, o
+    Firebase cria um identificador aleatório para você, se ainda não existir. O app não pede nome, e-mail nem senha.</p>
   <table>
     <tr><th scope="col">Dados</th><th scope="col">Para quê</th></tr>
     <tr><td>Identificador aleatório</td><td>Associar os duelos a você</td></tr>
@@ -602,6 +635,17 @@
   <p>Os duelos ficam em um banco de dados em Frankfurt am Main, na Alemanha. O identificador é administrado pelo Firebase Authentication nos EUA.</p>
   <p><strong>A base legal</strong> é o art. 6(1)(b) do RGPD: os dados são necessários para realizar o duelo que você inicia.
     Mais em <a href="https://firebase.google.com/support/privacy?hl=pt-br">Privacidade no Firebase</a>.</p>
+
+  <h2>Rankings dos duelos</h2>
+  <p>O app soma no seu aparelho todos os duelos terminados: a diferença de pontos e as vitórias menos as derrotas, separadamente para amigos e online. Depois de um duelo com um amigo, ele também envia seus pontos ao Google Firebase para que o duelo conte também para seu amigo. Para isso e para mostrar esses rankings, o Firebase cria o mesmo identificador aleatório do duelo online.</p>
+  <table>
+    <tr><th scope="col">Dados</th><th scope="col">Para quê</th></tr>
+    <tr><td>Código de um duelo com um amigo e seus pontos</td><td>Contar o duelo para seu amigo</td></tr>
+    <tr><td>Seu nome do Google Play Games, seu identificador aleatório e seus totais, só se você tocar em “Participar”</td><td>Rankings dos duelos</td></tr>
+  </table>
+  <p><strong>Quem pode ver você:</strong> só quando você toca em “Participar”, todos os jogadores veem seu nome, sua posição e seus totais, mesmo que seu perfil do Play Games não seja público. Sua entrada não aparece antes.</p>
+  <p><strong>Por quanto tempo:</strong> os pontos de um duelo com um amigo ficam previstos para exclusão após 30 dias, e sua entrada, após um ano sem um novo duelo. O app exclui ambos automaticamente assim que outros jogadores jogam duelos. Com “Excluir dados online” nas configurações, você remove sua entrada imediatamente.</p>
+  <p><strong>A base legal</strong> é o art. 6(1)(b) do RGPD: os dados são necessários para contar o duelo para os dois e incluir você nos rankings de que participa.</p>
 
   <h2>Como os dados são protegidos</h2>
   <p>O app transmite dados apenas de forma criptografada (HTTPS/TLS). O Firebase também guarda os duelos e seu identificador criptografados. Regras
@@ -668,7 +712,7 @@
   <ul>
     <li>Tu peux jouer sans compte. Tes résultats restent alors sur ton appareil.</li>
     <li>Les classements passent par Google Play Jeux. Si tu y es connecté, tes scores sont envoyés à Google.</li>
-    <li>Les duels en ligne passent par Google Firebase, avec un identifiant aléatoire à la place d’un nom et seulement quand tu touches «&nbsp;Chercher un adversaire&nbsp;».</li>
+    <li>Les duels en ligne et les classements des duels passent par Google Firebase, avec un identifiant aléatoire. Les autres n’y voient ton nom que lorsque tu touches «&nbsp;Participer&nbsp;» dans les classements.</li>
     <li>L’appli affiche des annonces de Google AdMob. Dans l’UE, elle te demande d’abord ton consentement. Un achat unique sur Google Play supprime la publicité.</li>
     <li>Je n’analyse pas ta façon de jouer.</li>
   </ul>
@@ -693,7 +737,7 @@
   </table>
   <p>Si tu es connecté, l’appli envoie les points du défi du jour, des parties de 60 secondes, de Longueur fixe et de Sans fin,
     et pour ces deux derniers aussi tes mots par minute.
-    Elle n’envoie pas les mots que tu as trouvés. Les duels et les défis rejoués ne comptent pas pour les classements.</p>
+    Elle n’envoie pas les mots que tu as trouvés. Les défis rejoués ne comptent pas. Les duels ont <strong>leurs propres classements</strong> sans Play Jeux, voir plus bas.</p>
   <p><strong>Amis&nbsp;:</strong> si tu passes les classements sur tes amis, Google te demande de partager ta liste d’amis avec le jeu. Si tu acceptes, l’appli
     t’affiche le nom de joueur, le rang et le résultat de tes amis. Elle n’enregistre pas la liste, et je ne la reçois pas. Sans ce partage, tu peux
     utiliser tout le reste. Tu peux retirer l’accès dans les paramètres de Google Play Jeux.</p>
@@ -728,7 +772,7 @@
     Le traitement par Google est soumis aux <a href="https://policies.google.com/privacy?hl=fr">Règles de confidentialité de Google</a>.</p>
 
   <h2>Duels</h2>
-  <p>Un duel ne passe pas par les classements. Le code que tu envoies avec un lien contient un identifiant aléatoire, les deux lettres, la langue du
+  <p>Le code que tu envoies avec un lien contient un identifiant aléatoire, les deux lettres, la langue du
     jeu, tes points et le nombre de tes mots, mais aucun nom. Tu décides à qui tu l’envoies et avec quelle appli.</p>
   <p>Si le lien s’ouvre dans le navigateur au lieu de l’appli, une page web est chargée sur GitHub Pages. Les données du duel restent dans le
     navigateur. Cette politique de confidentialité se trouve aussi sur GitHub Pages. GitHub enregistre l’adresse IP à l’ouverture d’une page et la
@@ -736,8 +780,8 @@
     du RGPD&nbsp;; mon intérêt légitime est que les liens de duel fonctionnent aussi sans l’appli et que cette politique soit accessible à tous.</p>
 
   <h2>Duel en ligne</h2>
-  <p>Pour les duels contre des adversaires au hasard, l’appli utilise Google Firebase. Ce n’est que lorsque tu touches «&nbsp;Chercher un adversaire&nbsp;»
-    pour la première fois que Firebase crée un identifiant aléatoire pour toi. L’appli ne demande ni nom, ni adresse e-mail, ni mot de passe.</p>
+  <p>Pour les duels contre des adversaires au hasard, l’appli utilise Google Firebase. Lorsque tu touches «&nbsp;Chercher un adversaire&nbsp;»
+    pour la première fois, Firebase crée un identifiant aléatoire pour toi, s’il n’en existe pas encore. L’appli ne demande ni nom, ni adresse e-mail, ni mot de passe.</p>
   <table>
     <tr><th scope="col">Données</th><th scope="col">Pourquoi</th></tr>
     <tr><td>Identifiant aléatoire</td><td>T’attribuer les duels</td></tr>
@@ -749,6 +793,17 @@
   <p>Les duels sont enregistrés dans une base de données à Francfort-sur-le-Main, en Allemagne. L’identifiant est géré par Firebase Authentication aux États-Unis.</p>
   <p><strong>La base juridique</strong> est l’art. 6, par. 1, point b) du RGPD&nbsp;: les données sont nécessaires pour mener le duel que tu lances.
     Plus d’informations&nbsp;: <a href="https://firebase.google.com/support/privacy?hl=fr">Confidentialité dans Firebase</a>.</p>
+
+  <h2>Classements des duels</h2>
+  <p>L’appli additionne sur ton appareil tous les duels terminés&nbsp;: la différence de points et les victoires moins les défaites, séparément pour les amis et en ligne. Après un duel avec un ami, elle envoie aussi tes points à Google Firebase pour que le duel compte également pour ton ami. Pour cela et pour afficher ces classements, Firebase crée le même identifiant aléatoire que pour le duel en ligne.</p>
+  <table>
+    <tr><th scope="col">Données</th><th scope="col">Pourquoi</th></tr>
+    <tr><td>Code d’un duel avec un ami et tes points</td><td>Compter le duel pour ton ami</td></tr>
+    <tr><td>Ton nom Google Play Jeux, ton identifiant aléatoire et tes totaux, seulement si tu touches «&nbsp;Participer&nbsp;»</td><td>Classements des duels</td></tr>
+  </table>
+  <p><strong>Qui peut te voir&nbsp;:</strong> ce n’est que lorsque tu touches «&nbsp;Participer&nbsp;» que tous les joueurs voient ton nom, ton rang et tes totaux, même si ton profil Play Jeux n’est pas public. Ton entrée n’apparaît pas avant.</p>
+  <p><strong>Durée de conservation&nbsp;:</strong> les points d’un duel avec un ami sont à supprimer après 30 jours, ton entrée après un an sans nouveau duel. L’appli supprime les deux automatiquement dès que d’autres joueurs font des duels. «&nbsp;Supprimer les données en ligne&nbsp;» dans les paramètres retire ton entrée immédiatement.</p>
+  <p><strong>La base juridique</strong> est l’art. 6, par. 1, point b) du RGPD&nbsp;: les données sont nécessaires pour compter le duel pour les deux joueurs et t’inclure dans les classements auxquels tu participes.</p>
 
   <h2>Comment les données sont protégées</h2>
   <p>L’appli ne transmet les données que sous forme chiffrée (HTTPS/TLS). Firebase enregistre aussi les duels et ton identifiant sous forme chiffrée.
