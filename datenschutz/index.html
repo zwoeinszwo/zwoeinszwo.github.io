@@ -93,7 +93,7 @@
   <table>
     <tr><th scope="col">Daten</th><th scope="col">Wozu</th></tr>
     <tr><td>Play-Games-Profil (Spielername, Bild, Kennung)</td><td>Anmeldung und Anzeige in den Bestenlisten</td></tr>
-    <tr><td>Punktzahl und Modus am Ende einer Runde, in den Modi Endlos und Feste Länge die Summe aller deiner Punkte und deine Wörter pro Minute</td><td>Bestenlisten</td></tr>
+    <tr><td>Punktzahl und Modus am Ende einer Runde, in den Modi Endlos und Feste Länge die Summe aller deiner Punkte und deine Wörter pro Minute; dazu die Sprache des Spiels</td><td>Bestenlisten</td></tr>
     <tr><td>Freundesliste von Play Games, nur wenn du sie freigibst</td><td>Bestenlisten nur mit deinen Freunden</td></tr>
     <tr><td>Nutzungs- und Diagnosedaten von Google Play Games</td><td>nutzt Google, um den Dienst stabil zu halten und zu verbessern; sie können auch ohne Anmeldung anfallen</td></tr>
   </table>
@@ -138,7 +138,8 @@
 
   <h2>Duelle</h2>
   <p>Der Code, den du mit einem Link verschickst, enthält eine zufällige Kennung, die beiden
-    Buchstaben, die Sprache des Spiels, deine Punkte und die Anzahl deiner Wörter, aber keinen Namen. Wem du ihn über welche App schickst,
+    Buchstaben, die Sprache des Spiels, deine Punkte und die Anzahl deiner Wörter. Hast du bei den Bestenlisten der Duelle „Mitmachen“ angetippt, steht im Link auch dein Name
+    aus Google Play Games, damit dein Freund sieht, wer ihn herausfordert; sonst enthält er keinen Namen. Wem du ihn über welche App schickst,
     entscheidest du.</p>
   <p>Öffnet sich der Link im Browser statt in der App, wird eine Webseite bei GitHub Pages geladen. Die Daten des Duells
     bleiben dabei im Browser. Auch diese Datenschutzerklärung liegt bei GitHub Pages. GitHub erfasst beim Aufruf die
@@ -156,8 +157,7 @@
     <tr><td>Buchstaben, Sprache des Spiels, Beginn und Stand des Duells</td><td>Duell durchführen und Fristen einhalten</td></tr>
     <tr><td>IP-Adresse und technische Angaben zu Gerät und App, zum Beispiel Modell, Android-Version und der Store, aus dem die App stammt</td><td>Verbindung zu Google, Schutz vor Missbrauch, Verbesserung von Firebase</td></tr>
   </table>
-  <p>Deine gefundenen Wörter sendet die App nicht. <strong>Dein Gegner</strong> sieht in der App nur deine Punkte und die Anzahl deiner Wörter,
-    und erst, wenn er selbst gespielt hat.</p>
+  <p>Deine gefundenen Wörter sendet die App nicht. <strong>Dein Gegner</strong> sieht in der App eine aus deiner Kennung berechnete Nummer, zum Beispiel „Spieler 4821“, und, wenn er selbst gespielt hat, deine Punkte und die Anzahl deiner Wörter. Deinen Namen sieht er nur, wenn du bei den Bestenlisten der Duelle mitmachst.</p>
   <p>Die Duelle liegen in einer Datenbank in Frankfurt am Main. Die Kennung verwaltet Firebase Authentication in den USA.</p>
   <p><strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 Buchst. b DSGVO: Die Daten sind nötig, um das Duell durchzuführen, das du startest.
     Mehr dazu unter <a href="https://firebase.google.com/support/privacy?hl=de">Datenschutz bei Firebase</a>.</p>
@@ -167,9 +167,9 @@
   <table>
     <tr><th scope="col">Daten</th><th scope="col">Wozu</th></tr>
     <tr><td>Code eines Duells mit einem Freund und deine Punkte</td><td>Das Duell bei deinem Freund zählen</td></tr>
-    <tr><td>Dein Name aus Google Play Games, deine zufällige Kennung und deine Summen, nur wenn du „Mitmachen“ antippst</td><td>Bestenlisten der Duelle</td></tr>
+    <tr><td>Dein Name aus Google Play Games, deine zufällige Kennung, deine Summen und die Sprache des Spiels, nur wenn du „Mitmachen“ antippst</td><td>Bestenlisten der Duelle</td></tr>
   </table>
-  <p><strong>Wer dich sieht:</strong> Erst wenn du „Mitmachen“ antippst, sehen alle Spieler deinen Namen, deinen Platz und deine Summen, auch wenn dein Play-Games-Profil nicht öffentlich ist. Dein Eintrag erscheint nicht vorher.</p>
+  <p><strong>Wer dich sieht:</strong> Erst wenn du „Mitmachen“ antippst, sehen alle Spieler deinen Namen, deinen Platz, deine Summen und die Flagge deiner Sprache, auch wenn dein Play-Games-Profil nicht öffentlich ist. Gegner im Online-Duell und Freunde, denen du einen Link schickst, sehen dann ebenfalls deinen Namen. Dein Eintrag erscheint nicht vorher.</p>
   <p><strong>Speicherdauer:</strong> Die Punkte eines Duells mit einem Freund sind nach 30 Tagen zum Löschen vorgesehen, dein Eintrag nach einem Jahr ohne neues Duell. Beides löscht die App automatisch, sobald andere Spieler Duelle spielen. Mit „Online-Daten löschen“ in den Einstellungen entfernst du deinen Eintrag sofort.</p>
   <p><strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 Buchst. b DSGVO: Die Daten sind nötig, um das Duell für beide zu zählen und dich in die Listen aufzunehmen, bei denen du mitmachst.</p>
 
@@ -192,7 +192,7 @@
   <ul>
     <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irland, betreibt Google Play, Google Play Games, AdMob und Firebase. Bei Firebase verarbeitet Google die Daten in meinem Auftrag. Dabei können Daten an Google LLC in die USA übertragen werden. <a href="https://policies.google.com/privacy?hl=de">Datenschutz bei Google</a></li>
     <li><strong>GitHub, Inc.</strong>, USA, stellt die Webseiten bereit. Dabei können Daten in die USA übertragen werden. <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutz bei GitHub</a></li>
-    <li><strong>Andere Spieler</strong> sehen in den Bestenlisten Spielername, Platz und Ergebnisse, wenn dein Profil das erlaubt. Dein Gegner im Online-Duell sieht deine Punkte und die Anzahl deiner Wörter.</li>
+    <li><strong>Andere Spieler</strong> sehen in den Bestenlisten Spielername, Platz und Ergebnisse, wenn dein Profil das erlaubt. Dein Gegner im Online-Duell sieht deine Punkte, die Anzahl deiner Wörter und eine Nummer oder, wenn du bei den Duell-Bestenlisten mitmachst, deinen Namen.</li>
   </ul>
   <p><strong>Übertragung in die USA:</strong> Google LLC und GitHub, Inc. sind nach dem Datenschutzrahmen EU-USA zertifiziert. Für zertifizierte
     Unternehmen hat die EU-Kommission ein angemessenes Datenschutzniveau festgestellt (Art. 45 DSGVO). Die
@@ -260,7 +260,7 @@
   <table>
     <tr><th scope="col">Data</th><th scope="col">Purpose</th></tr>
     <tr><td>Play Games profile (player name, picture, identifier)</td><td>Sign-in and display in the leaderboards</td></tr>
-    <tr><td>Score and mode at the end of a round; in Endless and Fixed Length the total of all your points and your words per minute</td><td>Leaderboards</td></tr>
+    <tr><td>Score and mode at the end of a round; in Endless and Fixed Length the total of all your points and your words per minute; also the language of the game</td><td>Leaderboards</td></tr>
     <tr><td>Play Games friends list, only if you share it</td><td>Leaderboards with only your friends</td></tr>
     <tr><td>Usage and diagnostic data of Google Play Games</td><td>used by Google to keep the service stable and improve it; may also be collected without signing in</td></tr>
   </table>
@@ -301,7 +301,8 @@
 
   <h2>Duels</h2>
   <p>The code you send with a link contains a random identifier, the two letters, the language of the game,
-    your points and the number of your words, but no name. You decide who you send it to and with which app.</p>
+    your points and the number of your words. If you have tapped “Join” in the leaderboards of the duels, the link also contains your name from
+    Google Play Games, so that your friend can see who is challenging them; otherwise it contains no name. You decide who you send it to and with which app.</p>
   <p>If the link opens in the browser instead of the app, a web page on GitHub Pages is loaded. The data of the duel stays in the browser.
     This privacy policy is also hosted on GitHub Pages. GitHub records the IP address when a page is opened and stores it for security
     purposes. The pages themselves set no cookies and contain no analytics services. The legal basis is Art. 6(1)(f) GDPR; my legitimate
@@ -317,7 +318,7 @@
     <tr><td>Letters, language of the game, start and state of the duel</td><td>Running the duel and keeping time limits</td></tr>
     <tr><td>IP address and technical details of device and app, for example model, Android version and the store the app came from</td><td>Connection to Google, protection against abuse, improving Firebase</td></tr>
   </table>
-  <p>The app does not send the words you found. In the app, <strong>your opponent</strong> sees only your points and the number of your words, and only after playing.</p>
+  <p>The app does not send the words you found. In the app, <strong>your opponent</strong> sees a number calculated from your identifier, for example “Player 4821”, and, after playing, your points and the number of your words. Your name is only shown if you have joined the leaderboards of the duels.</p>
   <p>The duels are stored in a database in Frankfurt am Main, Germany. The identifier is managed by Firebase Authentication in the USA.</p>
   <p><strong>The legal basis</strong> is Art. 6(1)(b) GDPR: the data is necessary to run the duel you start.
     More at <a href="https://firebase.google.com/support/privacy?hl=en">Privacy in Firebase</a>.</p>
@@ -327,9 +328,9 @@
   <table>
     <tr><th scope="col">Data</th><th scope="col">Purpose</th></tr>
     <tr><td>Code of a duel with a friend and your points</td><td>Counting the duel for your friend</td></tr>
-    <tr><td>Your name from Google Play Games, your random identifier and your totals, only if you tap “Join”</td><td>Leaderboards of the duels</td></tr>
+    <tr><td>Your name from Google Play Games, your random identifier, your totals and the language of the game, only if you tap “Join”</td><td>Leaderboards of the duels</td></tr>
   </table>
-  <p><strong>Who can see you:</strong> Only once you tap “Join” can all players see your name, your rank and your totals, even if your Play Games profile is not public. Your entry does not appear before that.</p>
+  <p><strong>Who can see you:</strong> Only once you tap “Join” can all players see your name, your rank, your totals and the flag of your language, even if your Play Games profile is not public. Opponents in online duels and friends you send a link to then see your name too. Your entry does not appear before that.</p>
   <p><strong>How long:</strong> The points of a duel with a friend are due for deletion after 30 days, your entry after a year without a new duel. The app deletes both automatically as soon as other players play duels. “Delete online data” in the settings removes your entry at once.</p>
   <p><strong>The legal basis</strong> is Art. 6(1)(b) GDPR: the data is necessary to count the duel for both players and to include you in the leaderboards you join.</p>
 
@@ -351,7 +352,7 @@
   <ul>
     <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Ireland, runs Google Play, Google Play Games, AdMob and Firebase. For Firebase, Google processes the data on my behalf. Data may be transferred to Google LLC in the USA. <a href="https://policies.google.com/privacy?hl=en">Privacy at Google</a></li>
     <li><strong>GitHub, Inc.</strong>, USA, hosts the web pages. Data may be transferred to the USA. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Privacy at GitHub</a></li>
-    <li><strong>Other players</strong> see your player name, rank and results in the leaderboards if your profile allows it. Your opponent in an online duel sees your points and the number of your words.</li>
+    <li><strong>Other players</strong> see your player name, rank and results in the leaderboards if your profile allows it. Your opponent in an online duel sees your points, the number of your words and a number or, if you joined the leaderboards of the duels, your name.</li>
   </ul>
   <p><strong>Transfer to the USA:</strong> Google LLC and GitHub, Inc. are certified under the EU-US Data Privacy Framework. The European Commission
     has found an adequate level of data protection for certified companies (Art. 45 GDPR). The
@@ -415,7 +416,7 @@
   <table>
     <tr><th scope="col">Datos</th><th scope="col">Para qué</th></tr>
     <tr><td>Perfil de Play Juegos (nombre de jugador, imagen, identificador)</td><td>Inicio de sesión y visualización en las clasificaciones</td></tr>
-    <tr><td>Puntuación y modo al final de una partida; en los modos Sin fin y Longitud fija, la suma de todos tus puntos y tus palabras por minuto</td><td>Clasificaciones</td></tr>
+    <tr><td>Puntuación y modo al final de una partida; en los modos Sin fin y Longitud fija, la suma de todos tus puntos y tus palabras por minuto; además, el idioma del juego</td><td>Clasificaciones</td></tr>
     <tr><td>Lista de amigos de Play Juegos, solo si la compartes</td><td>Clasificaciones solo con tus amigos</td></tr>
     <tr><td>Datos de uso y diagnóstico de Google Play Juegos</td><td>Google los usa para mantener estable el servicio y mejorarlo; también pueden recogerse sin iniciar sesión</td></tr>
   </table>
@@ -457,7 +458,8 @@
 
   <h2>Duelos</h2>
   <p>El código que envías con un enlace contiene un identificador aleatorio, las dos letras, el idioma del
-    juego, tus puntos y el número de tus palabras, pero ningún nombre. Tú decides a quién se lo envías y con qué app.</p>
+    juego, tus puntos y el número de tus palabras. Si has tocado «Participar» en las clasificaciones de los duelos, el enlace contiene también tu nombre
+    de Google Play Juegos, para que tu amigo vea quién lo reta; de lo contrario, no contiene ningún nombre. Tú decides a quién se lo envías y con qué app.</p>
   <p>Si el enlace se abre en el navegador en lugar de en la app, se carga una página web en GitHub Pages. Los datos del duelo se quedan en el
     navegador. Esta política de privacidad también está en GitHub Pages. GitHub registra la dirección IP al abrir una página y la guarda por
     motivos de seguridad. Las páginas no usan cookies ni servicios de análisis. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD; mi
@@ -473,7 +475,7 @@
     <tr><td>Letras, idioma del juego, inicio y estado del duelo</td><td>Realizar el duelo y cumplir los plazos</td></tr>
     <tr><td>Dirección IP y datos técnicos del dispositivo y de la app, por ejemplo modelo, versión de Android y la tienda de la que procede la app</td><td>Conexión con Google, protección contra abusos, mejora de Firebase</td></tr>
   </table>
-  <p>La app no envía las palabras que has encontrado. <strong>Tu rival</strong> solo ve en la app tus puntos y el número de tus palabras, y solo después de haber jugado.</p>
+  <p>La app no envía las palabras que has encontrado. <strong>Tu rival</strong> ve en la app un número calculado a partir de tu identificador, por ejemplo «Jugador 4821», y, después de haber jugado, tus puntos y el número de tus palabras. Solo ve tu nombre si participas en las clasificaciones de los duelos.</p>
   <p>Los duelos se guardan en una base de datos en Fráncfort del Meno (Alemania). El identificador lo gestiona Firebase Authentication en EE. UU.</p>
   <p><strong>La base jurídica</strong> es el art. 6, apdo. 1, letra b) del RGPD: los datos son necesarios para realizar el duelo que inicias.
     Más información en <a href="https://firebase.google.com/support/privacy?hl=es">Privacidad en Firebase</a>.</p>
@@ -483,9 +485,9 @@
   <table>
     <tr><th scope="col">Datos</th><th scope="col">Para qué</th></tr>
     <tr><td>Código de un duelo con un amigo y tus puntos</td><td>Contar el duelo para tu amigo</td></tr>
-    <tr><td>Tu nombre de Google Play Juegos, tu identificador aleatorio y tus totales, solo si tocas «Participar»</td><td>Clasificaciones de los duelos</td></tr>
+    <tr><td>Tu nombre de Google Play Juegos, tu identificador aleatorio, tus totales y el idioma del juego, solo si tocas «Participar»</td><td>Clasificaciones de los duelos</td></tr>
   </table>
-  <p><strong>Quién puede verte:</strong> solo cuando tocas «Participar», todos los jugadores ven tu nombre, tu puesto y tus totales, aunque tu perfil de Play Juegos no sea público. Tu entrada no aparece antes.</p>
+  <p><strong>Quién puede verte:</strong> solo cuando tocas «Participar», todos los jugadores ven tu nombre, tu puesto, tus totales y la bandera de tu idioma, aunque tu perfil de Play Juegos no sea público. Tus rivales en los duelos en línea y los amigos a los que envías un enlace también ven entonces tu nombre. Tu entrada no aparece antes.</p>
   <p><strong>Conservación:</strong> los puntos de un duelo con un amigo quedan pendientes de eliminación a los 30 días, y tu entrada, tras un año sin un duelo nuevo. La app elimina ambas cosas automáticamente en cuanto otros jugadores juegan duelos. Con «Eliminar datos en línea» en los ajustes quitas tu entrada de inmediato.</p>
   <p><strong>La base jurídica</strong> es el art. 6, apdo. 1, letra b) del RGPD: los datos son necesarios para contar el duelo para ambos e incluirte en las clasificaciones en las que participas.</p>
 
@@ -507,7 +509,7 @@
   <ul>
     <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublín 4, Irlanda, gestiona Google Play, Google Play Juegos, AdMob y Firebase. En Firebase, Google trata los datos por encargo mío. Los datos pueden transferirse a Google LLC en EE. UU. <a href="https://policies.google.com/privacy?hl=es">Privacidad en Google</a></li>
     <li><strong>GitHub, Inc.</strong>, EE. UU., aloja las páginas web. Los datos pueden transferirse a EE. UU. <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">Privacidad en GitHub</a></li>
-    <li><strong>Otros jugadores</strong> ven en las clasificaciones tu nombre de jugador, tu puesto y tus resultados si tu perfil lo permite. Tu rival en un duelo en línea ve tus puntos y el número de tus palabras.</li>
+    <li><strong>Otros jugadores</strong> ven en las clasificaciones tu nombre de jugador, tu puesto y tus resultados si tu perfil lo permite. Tu rival en un duelo en línea ve tus puntos, el número de tus palabras y un número o, si participas en las clasificaciones de los duelos, tu nombre.</li>
   </ul>
   <p><strong>Transferencia a EE. UU.:</strong> Google LLC y GitHub, Inc. están certificadas según el Marco de Privacidad de Datos UE-EE. UU. La Comisión
     Europea ha constatado un nivel adecuado de protección de datos para las empresas certificadas (art. 45 del RGPD). La
@@ -573,7 +575,7 @@
   <table>
     <tr><th scope="col">Dados</th><th scope="col">Para quê</th></tr>
     <tr><td>Perfil do Play Games (nome de jogador, imagem, identificador)</td><td>Login e exibição nos rankings</td></tr>
-    <tr><td>Pontuação e modo no fim de uma partida; nos modos Sem fim e Tamanho fixo, a soma de todos os seus pontos e suas palavras por minuto</td><td>Rankings</td></tr>
+    <tr><td>Pontuação e modo no fim de uma partida; nos modos Sem fim e Tamanho fixo, a soma de todos os seus pontos e suas palavras por minuto; além disso, o idioma do jogo</td><td>Rankings</td></tr>
     <tr><td>Lista de amigos do Play Games, só se você a compartilhar</td><td>Rankings só com seus amigos</td></tr>
     <tr><td>Dados de uso e diagnóstico do Google Play Games</td><td>usados pelo Google para manter o serviço estável e melhorá-lo; também podem ser coletados sem login</td></tr>
   </table>
@@ -615,7 +617,8 @@
 
   <h2>Duelos</h2>
   <p>O código que você envia com um link contém um identificador aleatório, as duas letras, o idioma do jogo, seus
-    pontos e o número das suas palavras, mas nenhum nome. Você decide para quem e com qual app o envia.</p>
+    pontos e o número das suas palavras. Se você tocou em “Participar” nos rankings dos duelos, o link contém também seu nome do
+    Google Play Games, para que seu amigo veja quem o desafia; caso contrário, não contém nenhum nome. Você decide para quem e com qual app o envia.</p>
   <p>Se o link abrir no navegador em vez de no app, é carregada uma página no GitHub Pages. Os dados do duelo ficam no navegador. Esta Política de
     Privacidade também está no GitHub Pages. O GitHub registra o endereço IP quando uma página é aberta e o guarda por motivos de segurança. As
     páginas não usam cookies nem serviços de análise. A base legal é o art. 6(1)(f) do RGPD; meu interesse legítimo é que os links de duelo
@@ -631,7 +634,7 @@
     <tr><td>Letras, idioma do jogo, início e andamento do duelo</td><td>Realizar o duelo e cumprir os prazos</td></tr>
     <tr><td>Endereço IP e dados técnicos do aparelho e do app, por exemplo modelo, versão do Android e a loja de onde veio o app</td><td>Conexão com o Google, proteção contra abusos, melhoria do Firebase</td></tr>
   </table>
-  <p>O app não envia as palavras que você encontrou. <strong>Seu adversário</strong> vê no app apenas seus pontos e o número das suas palavras, e só depois de ter jogado.</p>
+  <p>O app não envia as palavras que você encontrou. <strong>Seu adversário</strong> vê no app um número calculado a partir do seu identificador, por exemplo “Jogador 4821”, e, depois de ter jogado, seus pontos e o número das suas palavras. Ele só vê seu nome se você participa dos rankings dos duelos.</p>
   <p>Os duelos ficam em um banco de dados em Frankfurt am Main, na Alemanha. O identificador é administrado pelo Firebase Authentication nos EUA.</p>
   <p><strong>A base legal</strong> é o art. 6(1)(b) do RGPD: os dados são necessários para realizar o duelo que você inicia.
     Mais em <a href="https://firebase.google.com/support/privacy?hl=pt-br">Privacidade no Firebase</a>.</p>
@@ -641,9 +644,9 @@
   <table>
     <tr><th scope="col">Dados</th><th scope="col">Para quê</th></tr>
     <tr><td>Código de um duelo com um amigo e seus pontos</td><td>Contar o duelo para seu amigo</td></tr>
-    <tr><td>Seu nome do Google Play Games, seu identificador aleatório e seus totais, só se você tocar em “Participar”</td><td>Rankings dos duelos</td></tr>
+    <tr><td>Seu nome do Google Play Games, seu identificador aleatório, seus totais e o idioma do jogo, só se você tocar em “Participar”</td><td>Rankings dos duelos</td></tr>
   </table>
-  <p><strong>Quem pode ver você:</strong> só quando você toca em “Participar”, todos os jogadores veem seu nome, sua posição e seus totais, mesmo que seu perfil do Play Games não seja público. Sua entrada não aparece antes.</p>
+  <p><strong>Quem pode ver você:</strong> só quando você toca em “Participar”, todos os jogadores veem seu nome, sua posição, seus totais e a bandeira do seu idioma, mesmo que seu perfil do Play Games não seja público. Seus adversários nos duelos online e os amigos a quem você envia um link também veem então seu nome. Sua entrada não aparece antes.</p>
   <p><strong>Por quanto tempo:</strong> os pontos de um duelo com um amigo ficam previstos para exclusão após 30 dias, e sua entrada, após um ano sem um novo duelo. O app exclui ambos automaticamente assim que outros jogadores jogam duelos. Com “Excluir dados online” nas configurações, você remove sua entrada imediatamente.</p>
   <p><strong>A base legal</strong> é o art. 6(1)(b) do RGPD: os dados são necessários para contar o duelo para os dois e incluir você nos rankings de que participa.</p>
 
@@ -665,7 +668,7 @@
   <ul>
     <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irlanda, opera o Google Play, o Google Play Games, o AdMob e o Firebase. No Firebase, o Google trata os dados em meu nome. Os dados podem ser transferidos para a Google LLC nos EUA. <a href="https://policies.google.com/privacy?hl=pt-BR">Privacidade no Google</a></li>
     <li><strong>GitHub, Inc.</strong>, EUA, hospeda as páginas. Os dados podem ser transferidos para os EUA. <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">Privacidade no GitHub</a></li>
-    <li><strong>Outros jogadores</strong> veem nos rankings seu nome de jogador, sua posição e seus resultados, se o seu perfil permitir. Seu adversário em um duelo online vê seus pontos e o número das suas palavras.</li>
+    <li><strong>Outros jogadores</strong> veem nos rankings seu nome de jogador, sua posição e seus resultados, se o seu perfil permitir. Seu adversário em um duelo online vê seus pontos, a quantidade das suas palavras e um número ou, se você participa dos rankings dos duelos, seu nome.</li>
   </ul>
   <p><strong>Transferência para os EUA:</strong> a Google LLC e a GitHub, Inc. são certificadas pelo Quadro de Privacidade de Dados UE-EUA. A Comissão Europeia
     reconheceu um nível adequado de proteção de dados para empresas certificadas (art. 45 do RGPD). A
@@ -731,7 +734,7 @@
   <table>
     <tr><th scope="col">Données</th><th scope="col">Pourquoi</th></tr>
     <tr><td>Profil Play Jeux (nom de joueur, image, identifiant)</td><td>Connexion et affichage dans les classements</td></tr>
-    <tr><td>Score et mode à la fin d’une partie&nbsp;; en modes Sans fin et Longueur fixe, le total de tous tes points et tes mots par minute</td><td>Classements</td></tr>
+    <tr><td>Score et mode à la fin d’une partie&nbsp;; en modes Sans fin et Longueur fixe, le total de tous tes points et tes mots par minute&nbsp;; ainsi que la langue du jeu</td><td>Classements</td></tr>
     <tr><td>Liste d’amis Play Jeux, seulement si tu la partages</td><td>Classements avec tes amis uniquement</td></tr>
     <tr><td>Données d’utilisation et de diagnostic de Google Play Jeux</td><td>utilisées par Google pour assurer la stabilité du service et l’améliorer&nbsp;; elles peuvent aussi être collectées sans connexion</td></tr>
   </table>
@@ -773,7 +776,8 @@
 
   <h2>Duels</h2>
   <p>Le code que tu envoies avec un lien contient un identifiant aléatoire, les deux lettres, la langue du
-    jeu, tes points et le nombre de tes mots, mais aucun nom. Tu décides à qui tu l’envoies et avec quelle appli.</p>
+    jeu, tes points et le nombre de tes mots. Si tu as touché «&nbsp;Participer&nbsp;» dans les classements des duels, le lien contient aussi ton nom
+    Google Play Jeux, pour que ton ami voie qui le défie&nbsp;; sinon, il ne contient aucun nom. Tu décides à qui tu l’envoies et avec quelle appli.</p>
   <p>Si le lien s’ouvre dans le navigateur au lieu de l’appli, une page web est chargée sur GitHub Pages. Les données du duel restent dans le
     navigateur. Cette politique de confidentialité se trouve aussi sur GitHub Pages. GitHub enregistre l’adresse IP à l’ouverture d’une page et la
     conserve pour des raisons de sécurité. Les pages n’utilisent ni cookies ni services d’analyse. La base juridique est l’art. 6, par. 1, point f)
@@ -789,7 +793,7 @@
     <tr><td>Lettres, langue du jeu, début et état du duel</td><td>Mener le duel et respecter les délais</td></tr>
     <tr><td>Adresse IP et données techniques sur l’appareil et l’appli, par exemple modèle, version d’Android et boutique d’où vient l’appli</td><td>Connexion à Google, protection contre les abus, amélioration de Firebase</td></tr>
   </table>
-  <p>L’appli n’envoie pas les mots que tu as trouvés. <strong>Ton adversaire</strong> ne voit dans l’appli que tes points et le nombre de tes mots, et seulement après avoir joué.</p>
+  <p>L’appli n’envoie pas les mots que tu as trouvés. <strong>Ton adversaire</strong> voit dans l’appli un numéro calculé à partir de ton identifiant, par exemple «&nbsp;Joueur 4821&nbsp;», et, après avoir joué, tes points et le nombre de tes mots. Ton nom ne s’affiche que si tu participes aux classements des duels.</p>
   <p>Les duels sont enregistrés dans une base de données à Francfort-sur-le-Main, en Allemagne. L’identifiant est géré par Firebase Authentication aux États-Unis.</p>
   <p><strong>La base juridique</strong> est l’art. 6, par. 1, point b) du RGPD&nbsp;: les données sont nécessaires pour mener le duel que tu lances.
     Plus d’informations&nbsp;: <a href="https://firebase.google.com/support/privacy?hl=fr">Confidentialité dans Firebase</a>.</p>
@@ -799,9 +803,9 @@
   <table>
     <tr><th scope="col">Données</th><th scope="col">Pourquoi</th></tr>
     <tr><td>Code d’un duel avec un ami et tes points</td><td>Compter le duel pour ton ami</td></tr>
-    <tr><td>Ton nom Google Play Jeux, ton identifiant aléatoire et tes totaux, seulement si tu touches «&nbsp;Participer&nbsp;»</td><td>Classements des duels</td></tr>
+    <tr><td>Ton nom Google Play Jeux, ton identifiant aléatoire, tes totaux et la langue du jeu, seulement si tu touches «&nbsp;Participer&nbsp;»</td><td>Classements des duels</td></tr>
   </table>
-  <p><strong>Qui peut te voir&nbsp;:</strong> ce n’est que lorsque tu touches «&nbsp;Participer&nbsp;» que tous les joueurs voient ton nom, ton rang et tes totaux, même si ton profil Play Jeux n’est pas public. Ton entrée n’apparaît pas avant.</p>
+  <p><strong>Qui peut te voir&nbsp;:</strong> ce n’est que lorsque tu touches «&nbsp;Participer&nbsp;» que tous les joueurs voient ton nom, ton rang, tes totaux et le drapeau de ta langue, même si ton profil Play Jeux n’est pas public. Tes adversaires dans les duels en ligne et les amis à qui tu envoies un lien voient alors aussi ton nom. Ton entrée n’apparaît pas avant.</p>
   <p><strong>Durée de conservation&nbsp;:</strong> les points d’un duel avec un ami sont à supprimer après 30 jours, ton entrée après un an sans nouveau duel. L’appli supprime les deux automatiquement dès que d’autres joueurs font des duels. «&nbsp;Supprimer les données en ligne&nbsp;» dans les paramètres retire ton entrée immédiatement.</p>
   <p><strong>La base juridique</strong> est l’art. 6, par. 1, point b) du RGPD&nbsp;: les données sont nécessaires pour compter le duel pour les deux joueurs et t’inclure dans les classements auxquels tu participes.</p>
 
@@ -824,7 +828,7 @@
   <ul>
     <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irlande, exploite Google Play, Google Play Jeux, AdMob et Firebase. Pour Firebase, Google traite les données pour mon compte. Des données peuvent être transférées à Google LLC aux États-Unis. <a href="https://policies.google.com/privacy?hl=fr">Confidentialité chez Google</a></li>
     <li><strong>GitHub, Inc.</strong>, États-Unis, héberge les pages web. Des données peuvent être transférées aux États-Unis. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Confidentialité chez GitHub</a></li>
-    <li><strong>Les autres joueurs</strong> voient dans les classements ton nom de joueur, ton rang et tes résultats si ton profil le permet. Ton adversaire dans un duel en ligne voit tes points et le nombre de tes mots.</li>
+    <li><strong>Les autres joueurs</strong> voient dans les classements ton nom de joueur, ton rang et tes résultats si ton profil le permet. Ton adversaire dans un duel en ligne voit tes points, le nombre de tes mots et un numéro ou, si tu participes aux classements des duels, ton nom.</li>
   </ul>
   <p><strong>Transfert aux États-Unis&nbsp;:</strong> Google LLC et GitHub, Inc. sont certifiées selon le cadre de protection des données UE-États-Unis. La
     Commission européenne a constaté un niveau de protection adéquat pour les entreprises certifiées (art. 45 du RGPD). La

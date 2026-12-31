@@ -30,10 +30,13 @@
   .code { font-size: 1.75rem; font-weight: 700; letter-spacing: .05em; }
   .note a { color: inherit; }
   .note { color: var(--muted); font-size: .9375rem; }
+  .get a { color: var(--mint); font-weight: 700; }
+  .released .soon, main:not(.released) .get { display: none; }
   [hidden] { display: none; }
 </style>
 </head>
 <body>
+<!-- Once the app is on Google Play: <main class="released"> shows the store link. -->
 <main>
   <h1>Word Sandwich</h1>
   <div class="tiles" aria-hidden="true"><span class="tile">?</span>•••<span class="tile">?</span></div>
@@ -50,7 +53,8 @@
   </section>
   <section lang="de">
     <p>Word Sandwich ist ein Wortspiel für Android: Du bekommst einen Anfangs- und einen Endbuchstaben und suchst Wörter, die genau so beginnen und enden.</p>
-    <p class="note">Die App gibt es noch nicht zum Herunterladen. Frag deinen Freund danach.</p>
+    <p class="note soon">Die App gibt es noch nicht zum Herunterladen. Frag deinen Freund danach.</p>
+    <p class="get"><a href="https://play.google.com/store/apps/details?id=de.wortspiel.wordsandwich">Bei Google Play herunterladen</a></p>
     <p class="note"><a href="/datenschutz/">Datenschutzerklärung</a></p>
   </section>
   <section data-show="duel" lang="en" hidden>
@@ -66,7 +70,8 @@
   </section>
   <section lang="en" hidden>
     <p>Word Sandwich is a word game for Android: you get a first and a last letter and look for words that start and end with them.</p>
-    <p class="note">The app can’t be downloaded yet. Ask your friend about it.</p>
+    <p class="note soon">The app can’t be downloaded yet. Ask your friend about it.</p>
+    <p class="get"><a href="https://play.google.com/store/apps/details?id=de.wortspiel.wordsandwich">Get it on Google Play</a></p>
     <p class="note"><a href="/datenschutz/#english">Privacy policy</a></p>
   </section>
   <section data-show="duel" lang="es" hidden>
@@ -82,7 +87,8 @@
   </section>
   <section lang="es" hidden>
     <p>Word Sandwich es un juego de palabras para Android: recibes una letra inicial y una final y buscas palabras que empiecen y terminen con ellas.</p>
-    <p class="note">La app aún no se puede descargar. Pregúntale a tu amigo.</p>
+    <p class="note soon">La app aún no se puede descargar. Pregúntale a tu amigo.</p>
+    <p class="get"><a href="https://play.google.com/store/apps/details?id=de.wortspiel.wordsandwich">Descargar en Google Play</a></p>
     <p class="note"><a href="/datenschutz/#espanol">Política de privacidad</a></p>
   </section>
   <section data-show="duel" lang="pt-BR" hidden>
@@ -98,7 +104,8 @@
   </section>
   <section lang="pt-BR" hidden>
     <p>Word Sandwich é um jogo de palavras para Android: você recebe uma letra inicial e uma final e procura palavras que comecem e terminem com elas.</p>
-    <p class="note">O app ainda não está disponível para download. Pergunte ao seu amigo.</p>
+    <p class="note soon">O app ainda não está disponível para download. Pergunte ao seu amigo.</p>
+    <p class="get"><a href="https://play.google.com/store/apps/details?id=de.wortspiel.wordsandwich">Baixar no Google Play</a></p>
     <p class="note"><a href="/datenschutz/#portugues">Política de Privacidade</a></p>
   </section>
   <section data-show="duel" lang="fr" hidden>
@@ -114,7 +121,8 @@
   </section>
   <section lang="fr" hidden>
     <p>Word Sandwich est un jeu de mots pour Android&nbsp;: tu reçois une première et une dernière lettre et tu cherches des mots qui commencent et finissent par elles.</p>
-    <p class="note">L’appli n’est pas encore disponible au téléchargement. Demande à ton ami.</p>
+    <p class="note soon">L’appli n’est pas encore disponible au téléchargement. Demande à ton ami.</p>
+    <p class="get"><a href="https://play.google.com/store/apps/details?id=de.wortspiel.wordsandwich">Télécharger sur Google Play</a></p>
     <p class="note"><a href="/datenschutz/#francais">Politique de confidentialité</a></p>
   </section>
 </main>
@@ -126,14 +134,15 @@
   document.title = 'Word Sandwich: ' + titles[language];
   // The part after # stays in the browser; it is only handed to the app.
   function update() {
-    const valid = /^#[2-9A-HJ-NP-Z]{5}-[2-9A-HJ-NP-Z]{5}$/.test(location.hash);
+    // Perhaps followed by the name of the sender, which only the app shows.
+    const valid = /^#([2-9A-HJ-NP-Z]{5}-[2-9A-HJ-NP-Z]{5})(\/.*)?$/.exec(location.hash);
     for (const section of document.querySelectorAll('section')) {
       const show = section.dataset.show;
       section.hidden = section.lang.slice(0, 2) !== language || (show !== undefined && show !== (valid ? 'duel' : 'plain'));
     }
     if (!valid) return;
     for (const link of document.querySelectorAll('.button')) link.href = 'wordsandwich://duell' + location.hash;
-    for (const code of document.querySelectorAll('.code')) code.textContent = location.hash.slice(1);
+    for (const code of document.querySelectorAll('.code')) code.textContent = valid[1];
   }
   addEventListener('hashchange', update);
   update();
