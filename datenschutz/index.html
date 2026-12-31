@@ -13,7 +13,15 @@
     font: 1.0625rem/1.6 system-ui, sans-serif; overflow-wrap: break-word;
   }
   main { max-width: 44rem; margin: 0 auto; }
-  main + main { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #2a3a48; }
+  main:target, main :target { scroll-margin-top: 1rem; }
+  [hidden] { display: none; }
+  nav { max-width: 44rem; margin: 0 auto 2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  nav a {
+    display: flex; align-items: center; gap: .5rem; padding: .5rem .875rem; border: 1px solid #2a3a48; border-radius: .75rem;
+    background: var(--panel); color: var(--ice); text-decoration: none;
+  }
+  nav a[aria-current] { border-color: var(--mint); box-shadow: 0 0 .75rem rgb(61 219 176 / .35); }
+  nav svg { width: 1.75rem; height: 1.3125rem; border-radius: .2rem; }
   h1 { margin: 0 0 1rem; color: var(--mint); font-size: 1.75rem; line-height: 1.25; hyphens: auto; }
   h2 { margin: 2.5rem 0 .5rem; font-size: 1.375rem; line-height: 1.3; }
   p, ul, table, address { margin: 0 0 1rem; }
@@ -27,8 +35,21 @@
 </style>
 </head>
 <body>
-<main id="deutsch">
-  <p><a href="#english" lang="en">Read this in English</a></p>
+<svg hidden>
+  <symbol id="flag-de" viewBox="0 0 60 45"><path fill="#000000" d="M0,0h60v15h-60z"/><path fill="#DD0000" d="M0,15h60v15h-60z"/><path fill="#FFCE00" d="M0,30h60v15h-60z"/></symbol>
+  <symbol id="flag-en" viewBox="0 0 60 45"><path fill="#012169" d="M0,0h60v45h-60z"/><path fill="none" stroke="#FFFFFF" stroke-width="9" d="M0,0L60,45M60,0L0,45"/><path fill="none" stroke="#C8102E" stroke-width="3" d="M0,0L60,45M60,0L0,45"/><path fill="none" stroke="#FFFFFF" stroke-width="15" d="M30,0V45M0,22.5H60"/><path fill="none" stroke="#C8102E" stroke-width="9" d="M30,0V45M0,22.5H60"/></symbol>
+  <symbol id="flag-es" viewBox="0 0 60 45"><path fill="#AA151B" d="M0,0h60v45h-60z"/><path fill="#F1BF00" d="M0,11.25h60v22.5h-60z"/></symbol>
+  <symbol id="flag-pt" viewBox="0 0 60 45"><path fill="#009739" d="M0,0h60v45h-60z"/><path fill="#FEDD00" d="M30,4L55,22.5L30,41L5,22.5z"/><path fill="#012169" d="M30,12.5A10,10 0 0,1 30,32.5A10,10 0 0,1 30,12.5z"/><path fill="none" stroke="#FFFFFF" stroke-width="2" d="M20.5,20.5C27,19.5 34,21.5 38.8,26.5"/></symbol>
+  <symbol id="flag-fr" viewBox="0 0 60 45"><path fill="#002654" d="M0,0h20v45h-20z"/><path fill="#FFFFFF" d="M20,0h20v45h-20z"/><path fill="#CE1126" d="M40,0h20v45h-20z"/></symbol>
+</svg>
+<nav aria-label="Sprache / Language">
+  <a href="#deutsch" lang="de" hreflang="de"><svg aria-hidden="true"><use href="#flag-de"/></svg>Deutsch</a>
+  <a href="#english" lang="en" hreflang="en"><svg aria-hidden="true"><use href="#flag-en"/></svg>English</a>
+  <a href="#espanol" lang="es" hreflang="es"><svg aria-hidden="true"><use href="#flag-es"/></svg>Español</a>
+  <a href="#portugues" lang="pt-BR" hreflang="pt-BR"><svg aria-hidden="true"><use href="#flag-pt"/></svg>Português</a>
+  <a href="#francais" lang="fr" hreflang="fr"><svg aria-hidden="true"><use href="#flag-fr"/></svg>Français</a>
+</nav>
+<main id="deutsch" lang="de">
   <h1>Datenschutzerklärung für Word Sandwich</h1>
   <p>Stand: 31. Dezember 2026</p>
   <p>Diese Erklärung gilt für die Android-App „Word Sandwich“ und die Webseiten dazu unter zwoeinszwo.github.io.
@@ -171,6 +192,7 @@
     Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Schreib dafür an die <a href="#verantwortlich">Adresse oben</a>.</p>
   <p><strong>Widerspruch (Art. 21 DSGVO):</strong> Verarbeite ich Daten aufgrund meines berechtigten Interesses, kannst du dem aus Gründen,
     die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen.</p>
+  <p>Wohnst du in Brasilien, hast du auch die Rechte nach Art. 18 des Datenschutzgesetzes LGPD und kannst dich an die Behörde ANPD wenden.</p>
   <p>Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel an deinem Wohnort.
     Eine <a href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html">Liste der Behörden</a> führt die
     Bundesbeauftragte für den Datenschutz und die Informationsfreiheit.</p>
@@ -310,11 +332,458 @@
     and data portability (Art. 20). To use them, write to the <a href="#controller">address above</a>.</p>
   <p><strong>Right to object (Art. 21 GDPR):</strong> where I process data based on my legitimate interest, you can object at any time on grounds
     relating to your particular situation.</p>
+  <p>If you live in Brazil, you also have the rights under Art. 18 of the data protection law LGPD and can contact the authority ANPD.</p>
   <p>You can also lodge a complaint with a data protection supervisory authority, for example where you live. The German Federal Commissioner
     for Data Protection and Freedom of Information keeps a <a href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html">list of the German authorities</a>.</p>
 
   <h2>Changes</h2>
   <p>If the app or the law changes, I will update this policy. The version published here applies.</p>
 </main>
+
+<main id="espanol" lang="es">
+  <h1>Política de privacidad de Word Sandwich</h1>
+  <p>Última actualización: 31 de diciembre de 2026. Esta es una traducción de la <a href="#deutsch">versión alemana</a>.</p>
+  <p>Esta política se aplica a la app para Android «Word Sandwich» y a sus páginas web en zwoeinszwo.github.io.
+    Quién es el responsable y cómo contactar conmigo está <a href="#responsable">más abajo</a>.</p>
+
+  <h2>Lo más importante en breve</h2>
+  <ul>
+    <li>Puedes jugar sin cuenta. En ese caso, tus resultados se quedan en tu dispositivo.</li>
+    <li>Las clasificaciones funcionan con Google Play Juegos. Si has iniciado sesión allí, tus puntuaciones se envían a Google.</li>
+    <li>Los duelos en línea funcionan con Google Firebase, con un identificador aleatorio en lugar de un nombre y solo cuando tocas «Buscar rival».</li>
+    <li>La app muestra anuncios de Google AdMob. En la UE te pide antes tu consentimiento. Con una compra única en Google Play desactivas los anuncios.</li>
+    <li>Yo no analizo cómo juegas.</li>
+  </ul>
+
+  <h2>Datos en tu dispositivo</h2>
+  <p>La app guarda en tu dispositivo tus récords, los resultados de los retos diarios y duelos con las palabras encontradas, y tus ajustes, por
+    ejemplo de idioma, música, sonidos y vibración. Yo no tengo acceso a ellos. Los eliminas borrando los datos de la app en los ajustes de Android.</p>
+  <p>Si la copia de seguridad de Android está activada, Android puede guardar estos datos en tu cuenta de Google o transferirlos a un dispositivo
+    nuevo. Esto lo controlas en los ajustes de Android. Se aplica la <a href="https://policies.google.com/privacy?hl=es">Política de Privacidad de Google</a>.</p>
+
+  <h2>Clasificaciones con Google Play Juegos</h2>
+  <p>Las clasificaciones las ofrece Google Play Juegos. Si tienes un perfil de Play Juegos, Google inicia tu sesión automáticamente al abrir la
+    app, según tus ajustes de Play Juegos. Si no tienes ninguno, Google solo te pregunta cuando abres una clasificación. Puedes rechazarlo y
+    jugar a todo igualmente.</p>
+  <table>
+    <tr><th scope="col">Datos</th><th scope="col">Para qué</th></tr>
+    <tr><td>Perfil de Play Juegos (nombre de jugador, imagen, identificador)</td><td>Inicio de sesión y visualización en las clasificaciones</td></tr>
+    <tr><td>Puntuación y modo al final de una partida; en el modo Sin fin, la suma de todos tus puntos</td><td>Clasificaciones</td></tr>
+    <tr><td>Datos de uso y diagnóstico de Google Play Juegos</td><td>Google los usa para mantener estable el servicio y mejorarlo; también pueden recogerse sin iniciar sesión</td></tr>
+  </table>
+  <p>Si has iniciado sesión, la app envía los puntos del reto diario, de las partidas de 60 segundos, de Longitud fija y de Sin fin.
+    No envía las palabras que has encontrado. Los duelos y los retos diarios repetidos no cuentan para las clasificaciones.</p>
+  <p><strong>Quién puede verte</strong> lo decides en tu perfil de Play Juegos. Si es público, todos ven tu nombre de jugador, tu puesto y tus puntos.</p>
+  <p><strong>La base jurídica</strong> es el art. 6, apdo. 1, letra b) del RGPD: los datos son necesarios para ofrecerte las clasificaciones.
+    Al tratamiento por parte de Google se le aplica la <a href="https://policies.google.com/privacy?hl=es">Política de Privacidad de Google</a>.</p>
+
+  <h2>Publicidad con Google AdMob</h2>
+  <p>Después de una partida, la app muestra un anuncio de Google AdMob. Al abrirla, un formulario de Google te pide tu consentimiento si es
+    necesario en el lugar donde te encuentras. La app guarda tu elección en tu dispositivo. Solo después carga anuncios.</p>
+  <table>
+    <tr><th scope="col">Datos</th><th scope="col">Para qué</th></tr>
+    <tr><td>Dirección IP y la ubicación aproximada que se deduce de ella</td><td>Mostrar anuncios, evitar el fraude</td></tr>
+    <tr><td>ID de publicidad y, en su caso, identificadores de las cuentas con sesión iniciada en el dispositivo</td><td>Elegir anuncios, limitar su frecuencia y medir su éxito</td></tr>
+    <tr><td>ID del conjunto de apps (identificador común de todas las apps del mismo desarrollador en tu dispositivo)</td><td>Análisis y protección contra el fraude, no para publicidad personalizada</td></tr>
+    <tr><td>Uso de la app y de los anuncios, por ejemplo aperturas de la app, toques y vídeos vistos</td><td>Facturación, medición y análisis</td></tr>
+    <tr><td>Datos de diagnóstico, por ejemplo tiempo de inicio, fallos y consumo de energía</td><td>Encontrar errores y mejorar el servicio</td></tr>
+  </table>
+  <p>Los datos se envían a Google y, según tu elección, a los socios publicitarios que nombra el formulario. Google y estos socios pueden usar
+    cookies, balizas web, direcciones IP y otros identificadores para guardar y leer datos en tu dispositivo.
+    <a href="https://policies.google.com/technologies/partner-sites?hl=es">Cómo usa Google los datos de las apps</a>.</p>
+  <p><strong>La base jurídica</strong> es tu consentimiento (art. 6, apdo. 1, letra a) del RGPD; § 25, apdo. 1 de la ley alemana TDDDG). Algunos socios
+    publicitarios pueden basarse en un interés legítimo (letra f)); puedes oponerte a ello en el formulario. Puedes cambiar o retirar tu
+    consentimiento en cualquier momento en los ajustes de la app, con el símbolo del escudo («Privacidad de los anuncios»). El ID de publicidad
+    puedes eliminarlo en los ajustes de Android.</p>
+
+  <h2>Compras, códigos y actualizaciones con Google Play</h2>
+  <p>Si compras la versión sin publicidad o canjeas un código para ella, lo gestiona Google Play. Yo no veo tus datos de pago, pero Google me
+    muestra un resumen de los pedidos. La app consulta a Google Play si tienes la versión sin publicidad y lo recuerda en tu dispositivo. Al
+    abrirse, consulta también si hay una versión nueva.</p>
+  <p><strong>La base jurídica</strong> es el art. 6, apdo. 1, letra b) del RGPD: es necesario para cumplir la compra y ofrecer la app.
+    Al tratamiento por parte de Google se le aplica la <a href="https://policies.google.com/privacy?hl=es">Política de Privacidad de Google</a>.</p>
+
+  <h2>Duelos</h2>
+  <p>Un duelo no usa las clasificaciones. El código que envías con un enlace contiene un identificador aleatorio, las dos letras, el idioma del
+    juego, tus puntos y el número de tus palabras, pero ningún nombre. Tú decides a quién se lo envías y con qué app.</p>
+  <p>Si el enlace se abre en el navegador en lugar de en la app, se carga una página web en GitHub Pages. Los datos del duelo se quedan en el
+    navegador. Esta política de privacidad también está en GitHub Pages. GitHub registra la dirección IP al abrir una página y la guarda por
+    motivos de seguridad. Las páginas no usan cookies ni servicios de análisis. La base jurídica es el art. 6, apdo. 1, letra f) del RGPD; mi
+    interés legítimo es que los enlaces de duelo funcionen también sin la app y que esta política esté disponible públicamente.</p>
+
+  <h2>Duelo en línea</h2>
+  <p>Para los duelos contra rivales al azar, la app usa Google Firebase. Solo cuando tocas «Buscar rival» por primera vez, Firebase crea un
+    identificador aleatorio para ti. La app no te pide nombre, correo electrónico ni contraseña.</p>
+  <table>
+    <tr><th scope="col">Datos</th><th scope="col">Para qué</th></tr>
+    <tr><td>Identificador aleatorio</td><td>Asignarte los duelos</td></tr>
+    <tr><td>Puntos y número de tus palabras</td><td>Decidir el duelo</td></tr>
+    <tr><td>Letras, idioma del juego, inicio y estado del duelo</td><td>Realizar el duelo y cumplir los plazos</td></tr>
+    <tr><td>Dirección IP y datos técnicos del dispositivo y de la app, por ejemplo modelo, versión de Android y la tienda de la que procede la app</td><td>Conexión con Google, protección contra abusos, mejora de Firebase</td></tr>
+  </table>
+  <p>La app no envía las palabras que has encontrado. <strong>Tu rival</strong> solo ve en la app tus puntos y el número de tus palabras, y solo después de haber jugado.</p>
+  <p>Los duelos se guardan en una base de datos en Fráncfort del Meno (Alemania). El identificador lo gestiona Firebase Authentication en EE. UU.</p>
+  <p><strong>La base jurídica</strong> es el art. 6, apdo. 1, letra b) del RGPD: los datos son necesarios para realizar el duelo que inicias.
+    Más información en <a href="https://firebase.google.com/support/privacy?hl=es">Privacidad en Firebase</a>.</p>
+
+  <h2>Cómo se protegen los datos</h2>
+  <p>La app transmite datos solo de forma cifrada (HTTPS/TLS). Firebase también guarda cifrados los duelos y tu identificador. Las reglas de acceso
+    de la base de datos garantizan que solo los participantes puedan consultar los puntos de un duelo, y solo después de haber jugado. No vendo datos.</p>
+
+  <h2 id="responsable">Responsable</h2>
+  <address>
+    Benjamin Abt (en Google Play: ZwoEinsZwo)<br>
+    Konrad-Adenauer-Allee 67<br>
+    68519 Viernheim<br>
+    Alemania<br>
+    Correo electrónico: <a href="mailto:zwoeinszwodesigns@gmail.com">zwoeinszwodesigns@gmail.com</a>
+  </address>
+  <p>Puedes enviar a esta dirección todas tus preguntas y solicitudes sobre privacidad.</p>
+
+  <h2>Quién recibe datos</h2>
+  <ul>
+    <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublín 4, Irlanda, gestiona Google Play, Google Play Juegos, AdMob y Firebase. En Firebase, Google trata los datos por encargo mío. Los datos pueden transferirse a Google LLC en EE. UU. <a href="https://policies.google.com/privacy?hl=es">Privacidad en Google</a></li>
+    <li><strong>GitHub, Inc.</strong>, EE. UU., aloja las páginas web. Los datos pueden transferirse a EE. UU. <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">Privacidad en GitHub</a></li>
+    <li><strong>Otros jugadores</strong> ven en las clasificaciones tu nombre de jugador, tu puesto y tus puntos si tu perfil lo permite. Tu rival en un duelo en línea ve tus puntos y el número de tus palabras.</li>
+  </ul>
+  <p><strong>Transferencia a EE. UU.:</strong> Google LLC y GitHub, Inc. están certificadas según el Marco de Privacidad de Datos UE-EE. UU. La Comisión
+    Europea ha constatado un nivel adecuado de protección de datos para las empresas certificadas (art. 45 del RGPD). La
+    <a href="https://www.dataprivacyframework.gov/list">lista de empresas certificadas</a> es pública.</p>
+  <p>Por lo demás, solo comunico datos si la ley me obliga a ello.</p>
+
+  <h2>Cuánto tiempo se guardan los datos</h2>
+  <p>Los datos en tu dispositivo permanecen hasta que los eliminas o desinstalas la app. Tus puntos en Google Play Juegos permanecen hasta que
+    los eliminas allí o yo cierro las clasificaciones. La app elimina automáticamente los duelos en línea de más de 31 días en cuanto algún jugador
+    vuelve a buscar rival. Tu identificador permanece hasta que lo eliminas; después, Google lo quita también de las copias de seguridad en un
+    plazo de 180 días. Google conserva las direcciones IP del inicio de sesión durante algunas semanas. Elimino los correos que me envías en
+    cuanto se resuelve tu consulta y no existe obligación legal de conservarlos.</p>
+
+  <h2 id="eliminar">Eliminar datos</h2>
+  <p>Tus datos de juego en Google los eliminas en tu <a href="https://play.google.com/games/profile">perfil de Play Juegos</a>, solo para Word
+    Sandwich o para todos los juegos. Si solo desinstalas la app, se conservan allí.</p>
+  <p>Tu identificador para duelos en línea lo eliminas en los ajustes de la app con el símbolo de la papelera («Eliminar datos en línea»). Tus duelos
+    anteriores dejan entonces de estar asociados a un dispositivo y se eliminan como se describe arriba.</p>
+  <p><strong>Sin la app:</strong> si ya has desinstalado Word Sandwich, escribe a
+    <a href="mailto:zwoeinszwodesigns@gmail.com?subject=Word%20Sandwich%3A%20eliminar%20datos%20en%20l%C3%ADnea">zwoeinszwodesigns@gmail.com</a>
+    con el asunto «Word Sandwich: eliminar datos en línea». Tu identificador no contiene ningún nombre. Para que pueda encontrarlo, indícame de uno
+    de tus duelos en línea las letras, tus puntos y cuándo lo jugaste más o menos. Entonces eliminaré el identificador y sus duelos.</p>
+
+  <h2>Tus derechos</h2>
+  <p>Según el RGPD, tienes derecho de acceso (art. 15), rectificación (art. 16), supresión (art. 17), limitación del tratamiento (art. 18) y
+    portabilidad de los datos (art. 20). Para ejercerlos, escribe a la <a href="#responsable">dirección de arriba</a>.</p>
+  <p><strong>Oposición (art. 21 del RGPD):</strong> si trato datos basándome en mi interés legítimo, puedes oponerte en cualquier momento por motivos
+    relacionados con tu situación particular.</p>
+  <p>Si vives en Brasil, tienes además los derechos del art. 18 de la ley de protección de datos LGPD y puedes acudir a la autoridad ANPD.</p>
+  <p>También puedes presentar una reclamación ante una autoridad de protección de datos, por ejemplo en tu lugar de residencia. El Comisionado
+    Federal alemán publica una <a href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html">lista de las autoridades alemanas</a>.</p>
+
+  <h2>Cambios</h2>
+  <p>Si cambia la app o la situación legal, adaptaré esta política. Se aplica la versión publicada aquí en cada momento.</p>
+</main>
+
+<main id="portugues" lang="pt-BR">
+  <h1>Política de Privacidade do Word Sandwich</h1>
+  <p>Última atualização: 31 de dezembro de 2026. Esta é uma tradução da <a href="#deutsch">versão alemã</a>.</p>
+  <p>Esta política vale para o app Android “Word Sandwich” e suas páginas em zwoeinszwo.github.io.
+    Quem é o responsável e como falar comigo está <a href="#controlador">mais abaixo</a>.</p>
+
+  <h2>O mais importante em resumo</h2>
+  <ul>
+    <li>Você pode jogar sem conta. Nesse caso, seus resultados ficam no seu aparelho.</li>
+    <li>Os rankings funcionam com o Google Play Games. Se você estiver conectado lá, suas pontuações são enviadas ao Google.</li>
+    <li>Os duelos online funcionam com o Google Firebase, com um identificador aleatório em vez de um nome e só quando você toca em “Procurar adversário”.</li>
+    <li>O app mostra anúncios do Google AdMob. Na UE, ele pede antes o seu consentimento. Com uma compra única no Google Play você desativa os anúncios.</li>
+    <li>Eu não analiso como você joga.</li>
+  </ul>
+
+  <h2>Dados no seu aparelho</h2>
+  <p>O app guarda no seu aparelho seus recordes, os resultados dos desafios diários e dos duelos com as palavras encontradas e suas
+    configurações, por exemplo de idioma, música, sons e vibração. Eu não tenho acesso a eles. Você os exclui limpando os dados do app nas
+    configurações do Android.</p>
+  <p>Se o backup do Android estiver ativado, o Android pode salvar esses dados na sua Conta do Google ou transferi-los para um novo aparelho.
+    Você controla isso nas configurações do Android. Vale a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>.</p>
+
+  <h2>Rankings com o Google Play Games</h2>
+  <p>Os rankings são oferecidos pelo Google Play Games. Se você tem um perfil do Play Games, o Google faz seu login automaticamente ao abrir o
+    app, conforme suas configurações do Play Games. Se não tem, o Google só pergunta quando você abre um ranking. Você pode recusar e jogar
+    tudo mesmo assim.</p>
+  <table>
+    <tr><th scope="col">Dados</th><th scope="col">Para quê</th></tr>
+    <tr><td>Perfil do Play Games (nome de jogador, imagem, identificador)</td><td>Login e exibição nos rankings</td></tr>
+    <tr><td>Pontuação e modo no fim de uma partida; no modo Sem fim, a soma de todos os seus pontos</td><td>Rankings</td></tr>
+    <tr><td>Dados de uso e diagnóstico do Google Play Games</td><td>usados pelo Google para manter o serviço estável e melhorá-lo; também podem ser coletados sem login</td></tr>
+  </table>
+  <p>Se você estiver conectado, o app envia os pontos do desafio diário, das partidas de 60 segundos, do Tamanho fixo e do Sem fim.
+    Ele não envia as palavras que você encontrou. Duelos e desafios diários repetidos não contam para os rankings.</p>
+  <p><strong>Quem pode ver você</strong> é definido no seu perfil do Play Games. Se ele for público, todos veem seu nome de jogador, sua posição e seus pontos.</p>
+  <p><strong>A base legal</strong> é o art. 6(1)(b) do RGPD: os dados são necessários para oferecer os rankings a você.
+    Para o tratamento pelo Google, vale a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>.</p>
+
+  <h2>Anúncios com o Google AdMob</h2>
+  <p>Depois de uma partida, o app mostra um anúncio do Google AdMob. Ao abrir o app, um formulário do Google pede o seu consentimento, se isso
+    for necessário no lugar onde você está. O app guarda sua escolha no seu aparelho. Só depois disso ele carrega anúncios.</p>
+  <table>
+    <tr><th scope="col">Dados</th><th scope="col">Para quê</th></tr>
+    <tr><td>Endereço IP e a localização aproximada derivada dele</td><td>Exibir anúncios, evitar fraudes</td></tr>
+    <tr><td>ID de publicidade e, se for o caso, identificadores das contas conectadas no aparelho</td><td>Escolher anúncios, limitar sua frequência e medir seu sucesso</td></tr>
+    <tr><td>ID do conjunto de apps (identificador comum a todos os apps do mesmo desenvolvedor no seu aparelho)</td><td>Análise e proteção contra fraudes, não para anúncios personalizados</td></tr>
+    <tr><td>Uso do app e dos anúncios, por exemplo aberturas do app, toques e vídeos assistidos</td><td>Faturamento, medição e análise</td></tr>
+    <tr><td>Dados de diagnóstico, por exemplo tempo de abertura, falhas e consumo de energia</td><td>Encontrar erros e melhorar o serviço</td></tr>
+  </table>
+  <p>Os dados vão para o Google e, conforme a sua escolha, para os parceiros de publicidade indicados no formulário. O Google e esses parceiros
+    podem usar cookies, web beacons, endereços IP e outros identificadores para guardar e ler dados no seu aparelho.
+    <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">Como o Google usa dados de apps</a>.</p>
+  <p><strong>A base legal</strong> é o seu consentimento (art. 6(1)(a) do RGPD; § 25(1) da lei alemã TDDDG). Alguns parceiros de publicidade podem se
+    basear em um interesse legítimo (letra f); você pode se opor a isso no formulário. Você pode mudar ou retirar seu consentimento a
+    qualquer momento nas configurações do app, no símbolo do escudo (“Privacidade dos anúncios”). O ID de publicidade pode ser excluído nas
+    configurações do Android.</p>
+
+  <h2>Compras, códigos e atualizações com o Google Play</h2>
+  <p>Se você compra a versão sem anúncios ou resgata um código para ela, isso é feito pelo Google Play. Eu não vejo seus dados de pagamento, mas
+    o Google me mostra um resumo dos pedidos. O app pergunta ao Google Play se você tem a versão sem anúncios e guarda isso no seu aparelho. Ao
+    abrir, ele também pergunta se há uma nova versão.</p>
+  <p><strong>A base legal</strong> é o art. 6(1)(b) do RGPD: isso é necessário para cumprir a compra e oferecer o app.
+    Para o tratamento pelo Google, vale a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>.</p>
+
+  <h2>Duelos</h2>
+  <p>Um duelo não usa os rankings. O código que você envia com um link contém um identificador aleatório, as duas letras, o idioma do jogo, seus
+    pontos e o número das suas palavras, mas nenhum nome. Você decide para quem e com qual app o envia.</p>
+  <p>Se o link abrir no navegador em vez de no app, é carregada uma página no GitHub Pages. Os dados do duelo ficam no navegador. Esta Política de
+    Privacidade também está no GitHub Pages. O GitHub registra o endereço IP quando uma página é aberta e o guarda por motivos de segurança. As
+    páginas não usam cookies nem serviços de análise. A base legal é o art. 6(1)(f) do RGPD; meu interesse legítimo é que os links de duelo
+    funcionem também sem o app e que esta política esteja disponível publicamente.</p>
+
+  <h2>Duelo online</h2>
+  <p>Para duelos contra adversários aleatórios, o app usa o Google Firebase. Só quando você toca em “Procurar adversário” pela primeira vez, o
+    Firebase cria um identificador aleatório para você. O app não pede nome, e-mail nem senha.</p>
+  <table>
+    <tr><th scope="col">Dados</th><th scope="col">Para quê</th></tr>
+    <tr><td>Identificador aleatório</td><td>Associar os duelos a você</td></tr>
+    <tr><td>Pontos e número das suas palavras</td><td>Decidir o duelo</td></tr>
+    <tr><td>Letras, idioma do jogo, início e andamento do duelo</td><td>Realizar o duelo e cumprir os prazos</td></tr>
+    <tr><td>Endereço IP e dados técnicos do aparelho e do app, por exemplo modelo, versão do Android e a loja de onde veio o app</td><td>Conexão com o Google, proteção contra abusos, melhoria do Firebase</td></tr>
+  </table>
+  <p>O app não envia as palavras que você encontrou. <strong>Seu adversário</strong> vê no app apenas seus pontos e o número das suas palavras, e só depois de ter jogado.</p>
+  <p>Os duelos ficam em um banco de dados em Frankfurt am Main, na Alemanha. O identificador é administrado pelo Firebase Authentication nos EUA.</p>
+  <p><strong>A base legal</strong> é o art. 6(1)(b) do RGPD: os dados são necessários para realizar o duelo que você inicia.
+    Mais em <a href="https://firebase.google.com/support/privacy?hl=pt-br">Privacidade no Firebase</a>.</p>
+
+  <h2>Como os dados são protegidos</h2>
+  <p>O app transmite dados apenas de forma criptografada (HTTPS/TLS). O Firebase também guarda os duelos e seu identificador criptografados. Regras
+    de acesso no banco de dados garantem que só os participantes possam consultar os pontos de um duelo, e só depois de terem jogado. Eu não vendo dados.</p>
+
+  <h2 id="controlador">Responsável</h2>
+  <address>
+    Benjamin Abt (no Google Play: ZwoEinsZwo)<br>
+    Konrad-Adenauer-Allee 67<br>
+    68519 Viernheim<br>
+    Alemanha<br>
+    E-mail: <a href="mailto:zwoeinszwodesigns@gmail.com">zwoeinszwodesigns@gmail.com</a>
+  </address>
+  <p>Você pode enviar a este endereço todas as perguntas e solicitações sobre privacidade.</p>
+
+  <h2>Quem recebe dados</h2>
+  <ul>
+    <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irlanda, opera o Google Play, o Google Play Games, o AdMob e o Firebase. No Firebase, o Google trata os dados em meu nome. Os dados podem ser transferidos para a Google LLC nos EUA. <a href="https://policies.google.com/privacy?hl=pt-BR">Privacidade no Google</a></li>
+    <li><strong>GitHub, Inc.</strong>, EUA, hospeda as páginas. Os dados podem ser transferidos para os EUA. <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">Privacidade no GitHub</a></li>
+    <li><strong>Outros jogadores</strong> veem nos rankings seu nome de jogador, sua posição e seus pontos, se o seu perfil permitir. Seu adversário em um duelo online vê seus pontos e o número das suas palavras.</li>
+  </ul>
+  <p><strong>Transferência para os EUA:</strong> a Google LLC e a GitHub, Inc. são certificadas pelo Quadro de Privacidade de Dados UE-EUA. A Comissão Europeia
+    reconheceu um nível adequado de proteção de dados para empresas certificadas (art. 45 do RGPD). A
+    <a href="https://www.dataprivacyframework.gov/list">lista das empresas certificadas</a> é pública.</p>
+  <p>Fora isso, só repasso dados se a lei me obrigar.</p>
+
+  <h2>Por quanto tempo os dados são guardados</h2>
+  <p>Os dados no seu aparelho ficam até você excluí-los ou desinstalar o app. Seus pontos no Google Play Games ficam até você excluí-los lá ou eu
+    encerrar os rankings. O app exclui automaticamente os duelos online com mais de 31 dias assim que algum jogador procura um adversário de
+    novo. Seu identificador fica até você excluí-lo; depois disso, o Google também o remove das cópias de segurança em até 180 dias. O Google
+    guarda por algumas semanas os endereços IP do login. Excluo os e-mails enviados a mim assim que seu assunto estiver resolvido e não houver
+    obrigação legal de guardá-los.</p>
+
+  <h2 id="excluir">Excluir dados</h2>
+  <p>Você exclui seus dados de jogo no Google no seu <a href="https://play.google.com/games/profile">perfil do Play Games</a>, só do Word Sandwich
+    ou de todos os jogos. Se você apenas desinstalar o app, eles continuam lá.</p>
+  <p>Você exclui seu identificador de duelos online nas configurações do app, no símbolo da lixeira (“Excluir dados online”). Seus duelos anteriores
+    deixam então de estar ligados a um aparelho e são excluídos como descrito acima.</p>
+  <p><strong>Sem o app:</strong> se você já desinstalou o Word Sandwich, escreva para
+    <a href="mailto:zwoeinszwodesigns@gmail.com?subject=Word%20Sandwich%3A%20excluir%20dados%20online">zwoeinszwodesigns@gmail.com</a>
+    com o assunto “Word Sandwich: excluir dados online”. Seu identificador não contém nenhum nome. Para que eu o encontre, informe as letras de um
+    dos seus duelos online, seus pontos e mais ou menos quando você o jogou. Então eu excluo o identificador e os duelos ligados a ele.</p>
+
+  <h2>Seus direitos</h2>
+  <p>Pelo RGPD, você tem direito de acesso (art. 15), retificação (art. 16), apagamento (art. 17), limitação do tratamento (art. 18) e
+    portabilidade dos dados (art. 20). Para exercê-los, escreva para o <a href="#controlador">endereço acima</a>.</p>
+  <p><strong>Oposição (art. 21 do RGPD):</strong> se eu tratar dados com base no meu interesse legítimo, você pode se opor a qualquer momento por motivos
+    relacionados à sua situação particular.</p>
+  <p>Se você mora no Brasil, também tem os direitos do art. 18 da LGPD e pode recorrer à autoridade nacional, a ANPD.</p>
+  <p>Você também pode apresentar uma reclamação a uma autoridade de proteção de dados, por exemplo no lugar onde mora. O comissário federal alemão
+    publica uma <a href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html">lista das autoridades alemãs</a>.</p>
+
+  <h2>Alterações</h2>
+  <p>Se o app ou a legislação mudar, vou adaptar esta política. Vale sempre a versão publicada aqui.</p>
+</main>
+
+<main id="francais" lang="fr">
+  <h1>Politique de confidentialité de Word Sandwich</h1>
+  <p>Dernière mise à jour&nbsp;: 31 décembre 2026. Ceci est une traduction de la <a href="#deutsch">version allemande</a>.</p>
+  <p>Cette politique s’applique à l’appli Android «&nbsp;Word Sandwich&nbsp;» et à ses pages web sur zwoeinszwo.github.io.
+    Tu trouveras <a href="#responsable-fr">plus bas</a> qui est responsable et comment me joindre.</p>
+
+  <h2>L’essentiel en bref</h2>
+  <ul>
+    <li>Tu peux jouer sans compte. Tes résultats restent alors sur ton appareil.</li>
+    <li>Les classements passent par Google Play Jeux. Si tu y es connecté, tes scores sont envoyés à Google.</li>
+    <li>Les duels en ligne passent par Google Firebase, avec un identifiant aléatoire à la place d’un nom et seulement quand tu touches «&nbsp;Chercher un adversaire&nbsp;».</li>
+    <li>L’appli affiche des annonces de Google AdMob. Dans l’UE, elle te demande d’abord ton consentement. Un achat unique sur Google Play supprime la publicité.</li>
+    <li>Je n’analyse pas ta façon de jouer.</li>
+  </ul>
+
+  <h2>Données sur ton appareil</h2>
+  <p>L’appli enregistre sur ton appareil tes records, les résultats des défis du jour et des duels avec les mots trouvés, ainsi que tes paramètres,
+    par exemple pour la langue, la musique, les sons et la vibration. Je n’y ai pas accès. Tu les supprimes en effaçant les données de l’appli dans
+    les paramètres d’Android.</p>
+  <p>Si la sauvegarde Android est activée, Android peut enregistrer ces données dans ton compte Google ou les transférer sur un nouvel appareil. Tu
+    gères cela dans les paramètres d’Android. Les <a href="https://policies.google.com/privacy?hl=fr">Règles de confidentialité de Google</a> s’appliquent.</p>
+
+  <h2>Classements avec Google Play Jeux</h2>
+  <p>Les classements sont fournis par Google Play Jeux. Si tu as un profil Play Jeux, Google te connecte automatiquement au démarrage de l’appli,
+    selon tes paramètres Play Jeux. Si tu n’en as pas, Google ne te le demande que lorsque tu ouvres un classement. Tu peux refuser et jouer quand
+    même à tout.</p>
+  <table>
+    <tr><th scope="col">Données</th><th scope="col">Pourquoi</th></tr>
+    <tr><td>Profil Play Jeux (nom de joueur, image, identifiant)</td><td>Connexion et affichage dans les classements</td></tr>
+    <tr><td>Score et mode à la fin d’une partie&nbsp;; en mode Sans fin, le total de tous tes points</td><td>Classements</td></tr>
+    <tr><td>Données d’utilisation et de diagnostic de Google Play Jeux</td><td>utilisées par Google pour assurer la stabilité du service et l’améliorer&nbsp;; elles peuvent aussi être collectées sans connexion</td></tr>
+  </table>
+  <p>Si tu es connecté, l’appli envoie les points du défi du jour, des parties de 60 secondes, de Longueur fixe et de Sans fin.
+    Elle n’envoie pas les mots que tu as trouvés. Les duels et les défis rejoués ne comptent pas pour les classements.</p>
+  <p><strong>Qui peut te voir</strong>, tu le décides dans ton profil Play Jeux. S’il est public, tout le monde voit ton nom de joueur, ton rang et tes points.</p>
+  <p><strong>La base juridique</strong> est l’art. 6, par. 1, point b) du RGPD&nbsp;: les données sont nécessaires pour te fournir les classements.
+    Le traitement par Google est soumis aux <a href="https://policies.google.com/privacy?hl=fr">Règles de confidentialité de Google</a>.</p>
+
+  <h2>Publicité avec Google AdMob</h2>
+  <p>Après une partie, l’appli affiche une annonce de Google AdMob. Au démarrage, un formulaire de Google te demande ton consentement si c’est
+    nécessaire là où tu te trouves. L’appli enregistre ton choix sur ton appareil. Ce n’est qu’ensuite qu’elle charge des annonces.</p>
+  <table>
+    <tr><th scope="col">Données</th><th scope="col">Pourquoi</th></tr>
+    <tr><td>Adresse IP et position approximative qui en est déduite</td><td>Diffuser les annonces, éviter la fraude</td></tr>
+    <tr><td>Identifiant publicitaire et, le cas échéant, identifiants des comptes connectés sur l’appareil</td><td>Choisir les annonces, limiter leur fréquence et mesurer leur succès</td></tr>
+    <tr><td>Identifiant de groupe d’applis (commun à toutes les applis du même développeur sur ton appareil)</td><td>Analyse et protection contre la fraude, pas pour la publicité personnalisée</td></tr>
+    <tr><td>Utilisation de l’appli et des annonces, par exemple lancements de l’appli, clics et vidéos regardées</td><td>Facturation, mesure et analyse</td></tr>
+    <tr><td>Données de diagnostic, par exemple temps de démarrage, plantages et consommation d’énergie</td><td>Trouver les erreurs et améliorer le service</td></tr>
+  </table>
+  <p>Les données sont transmises à Google et, selon ton choix, aux partenaires publicitaires cités dans le formulaire. Google et ces partenaires
+    peuvent utiliser des cookies, des balises web, des adresses IP et d’autres identifiants pour enregistrer et lire des données sur ton appareil.
+    <a href="https://policies.google.com/technologies/partner-sites?hl=fr">Comment Google utilise les données des applis</a>.</p>
+  <p><strong>La base juridique</strong> est ton consentement (art. 6, par. 1, point a) du RGPD&nbsp;; § 25, al. 1 de la loi allemande TDDDG). Certains
+    partenaires publicitaires peuvent invoquer un intérêt légitime (point f))&nbsp;; tu peux t’y opposer dans le formulaire. Tu peux modifier ou retirer
+    ton consentement à tout moment dans les paramètres de l’appli, avec le symbole du bouclier («&nbsp;Confidentialité des annonces&nbsp;»). Tu peux supprimer
+    l’identifiant publicitaire dans les paramètres d’Android.</p>
+
+  <h2>Achats, codes et mises à jour avec Google Play</h2>
+  <p>Si tu achètes la version sans publicité ou utilises un code pour l’obtenir, c’est Google Play qui s’en charge. Je ne vois pas tes données de
+    paiement, mais Google me montre un aperçu des commandes. L’appli demande à Google Play si tu as la version sans publicité et le retient sur ton
+    appareil. Au démarrage, elle demande aussi s’il existe une nouvelle version.</p>
+  <p><strong>La base juridique</strong> est l’art. 6, par. 1, point b) du RGPD&nbsp;: c’est nécessaire pour exécuter l’achat et fournir l’appli.
+    Le traitement par Google est soumis aux <a href="https://policies.google.com/privacy?hl=fr">Règles de confidentialité de Google</a>.</p>
+
+  <h2>Duels</h2>
+  <p>Un duel ne passe pas par les classements. Le code que tu envoies avec un lien contient un identifiant aléatoire, les deux lettres, la langue du
+    jeu, tes points et le nombre de tes mots, mais aucun nom. Tu décides à qui tu l’envoies et avec quelle appli.</p>
+  <p>Si le lien s’ouvre dans le navigateur au lieu de l’appli, une page web est chargée sur GitHub Pages. Les données du duel restent dans le
+    navigateur. Cette politique de confidentialité se trouve aussi sur GitHub Pages. GitHub enregistre l’adresse IP à l’ouverture d’une page et la
+    conserve pour des raisons de sécurité. Les pages n’utilisent ni cookies ni services d’analyse. La base juridique est l’art. 6, par. 1, point f)
+    du RGPD&nbsp;; mon intérêt légitime est que les liens de duel fonctionnent aussi sans l’appli et que cette politique soit accessible à tous.</p>
+
+  <h2>Duel en ligne</h2>
+  <p>Pour les duels contre des adversaires au hasard, l’appli utilise Google Firebase. Ce n’est que lorsque tu touches «&nbsp;Chercher un adversaire&nbsp;»
+    pour la première fois que Firebase crée un identifiant aléatoire pour toi. L’appli ne demande ni nom, ni adresse e-mail, ni mot de passe.</p>
+  <table>
+    <tr><th scope="col">Données</th><th scope="col">Pourquoi</th></tr>
+    <tr><td>Identifiant aléatoire</td><td>T’attribuer les duels</td></tr>
+    <tr><td>Points et nombre de tes mots</td><td>Décider du duel</td></tr>
+    <tr><td>Lettres, langue du jeu, début et état du duel</td><td>Mener le duel et respecter les délais</td></tr>
+    <tr><td>Adresse IP et données techniques sur l’appareil et l’appli, par exemple modèle, version d’Android et boutique d’où vient l’appli</td><td>Connexion à Google, protection contre les abus, amélioration de Firebase</td></tr>
+  </table>
+  <p>L’appli n’envoie pas les mots que tu as trouvés. <strong>Ton adversaire</strong> ne voit dans l’appli que tes points et le nombre de tes mots, et seulement après avoir joué.</p>
+  <p>Les duels sont enregistrés dans une base de données à Francfort-sur-le-Main, en Allemagne. L’identifiant est géré par Firebase Authentication aux États-Unis.</p>
+  <p><strong>La base juridique</strong> est l’art. 6, par. 1, point b) du RGPD&nbsp;: les données sont nécessaires pour mener le duel que tu lances.
+    Plus d’informations&nbsp;: <a href="https://firebase.google.com/support/privacy?hl=fr">Confidentialité dans Firebase</a>.</p>
+
+  <h2>Comment les données sont protégées</h2>
+  <p>L’appli ne transmet les données que sous forme chiffrée (HTTPS/TLS). Firebase enregistre aussi les duels et ton identifiant sous forme chiffrée.
+    Des règles d’accès dans la base de données garantissent que seuls les participants peuvent consulter les points d’un duel, et seulement après
+    avoir joué. Je ne vends pas de données.</p>
+
+  <h2 id="responsable-fr">Responsable</h2>
+  <address>
+    Benjamin Abt (sur Google Play&nbsp;: ZwoEinsZwo)<br>
+    Konrad-Adenauer-Allee 67<br>
+    68519 Viernheim<br>
+    Allemagne<br>
+    E-mail&nbsp;: <a href="mailto:zwoeinszwodesigns@gmail.com">zwoeinszwodesigns@gmail.com</a>
+  </address>
+  <p>Tu peux envoyer à cette adresse toutes tes questions et demandes sur la protection des données.</p>
+
+  <h2>Qui reçoit des données</h2>
+  <ul>
+    <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irlande, exploite Google Play, Google Play Jeux, AdMob et Firebase. Pour Firebase, Google traite les données pour mon compte. Des données peuvent être transférées à Google LLC aux États-Unis. <a href="https://policies.google.com/privacy?hl=fr">Confidentialité chez Google</a></li>
+    <li><strong>GitHub, Inc.</strong>, États-Unis, héberge les pages web. Des données peuvent être transférées aux États-Unis. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Confidentialité chez GitHub</a></li>
+    <li><strong>Les autres joueurs</strong> voient dans les classements ton nom de joueur, ton rang et tes points si ton profil le permet. Ton adversaire dans un duel en ligne voit tes points et le nombre de tes mots.</li>
+  </ul>
+  <p><strong>Transfert aux États-Unis&nbsp;:</strong> Google LLC et GitHub, Inc. sont certifiées selon le cadre de protection des données UE-États-Unis. La
+    Commission européenne a constaté un niveau de protection adéquat pour les entreprises certifiées (art. 45 du RGPD). La
+    <a href="https://www.dataprivacyframework.gov/list">liste des entreprises certifiées</a> est publique.</p>
+  <p>Sinon, je ne transmets des données que si la loi m’y oblige.</p>
+
+  <h2>Combien de temps les données sont conservées</h2>
+  <p>Les données sur ton appareil restent jusqu’à ce que tu les supprimes ou désinstalles l’appli. Tes points sur Google Play Jeux restent jusqu’à ce
+    que tu les y supprimes ou que j’arrête les classements. L’appli supprime automatiquement les duels en ligne de plus de 31 jours dès que des
+    joueurs cherchent à nouveau un adversaire. Ton identifiant reste jusqu’à ce que tu le supprimes&nbsp;; Google le retire ensuite aussi de ses
+    sauvegardes dans un délai de 180 jours. Google conserve les adresses IP de la connexion pendant quelques semaines. Je supprime les e-mails que
+    tu m’envoies dès que ta demande est réglée et qu’aucune obligation légale de conservation ne s’applique.</p>
+
+  <h2 id="supprimer">Supprimer des données</h2>
+  <p>Tu supprimes tes données de jeu chez Google dans ton <a href="https://play.google.com/games/profile">profil Play Jeux</a>, pour Word Sandwich
+    seul ou pour tous les jeux. Si tu désinstalles seulement l’appli, elles y restent.</p>
+  <p>Tu supprimes ton identifiant pour les duels en ligne dans les paramètres de l’appli, avec le symbole de la corbeille («&nbsp;Supprimer les données en
+    ligne&nbsp;»). Tes duels précédents ne sont alors plus liés à un appareil et sont supprimés comme décrit plus haut.</p>
+  <p><strong>Sans l’appli&nbsp;:</strong> si tu as déjà désinstallé Word Sandwich, écris à
+    <a href="mailto:zwoeinszwodesigns@gmail.com?subject=Word%20Sandwich%3A%20supprimer%20les%20donn%C3%A9es%20en%20ligne">zwoeinszwodesigns@gmail.com</a>
+    avec l’objet «&nbsp;Word Sandwich&nbsp;: supprimer les données en ligne&nbsp;». Ton identifiant ne contient aucun nom. Pour que je le trouve, indique-moi les
+    lettres d’un de tes duels en ligne, tes points et à peu près quand tu l’as joué. Je supprimerai alors l’identifiant et ses duels.</p>
+
+  <h2>Tes droits</h2>
+  <p>Selon le RGPD, tu as un droit d’accès (art. 15), de rectification (art. 16), d’effacement (art. 17), de limitation du traitement (art. 18) et de
+    portabilité des données (art. 20). Pour les exercer, écris à l’<a href="#responsable-fr">adresse ci-dessus</a>.</p>
+  <p><strong>Opposition (art. 21 du RGPD)&nbsp;:</strong> si je traite des données sur la base de mon intérêt légitime, tu peux t’y opposer à tout moment pour
+    des raisons tenant à ta situation particulière.</p>
+  <p>Si tu habites au Brésil, tu as aussi les droits prévus à l’art. 18 de la loi sur la protection des données LGPD et tu peux t’adresser à l’autorité ANPD.</p>
+  <p>Tu peux aussi introduire une réclamation auprès d’une autorité de protection des données, par exemple là où tu habites. Le commissaire fédéral
+    allemand publie une <a href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html">liste des autorités allemandes</a>.</p>
+
+  <h2>Modifications</h2>
+  <p>Si l’appli ou la loi change, j’adapterai cette politique. La version publiée ici s’applique.</p>
+</main>
+<script>
+  // Shows one language: the one the link points into, otherwise the first one of the browser that is here. Without script all are shown.
+  const texts = [...document.querySelectorAll('main')];
+  const preferred = navigator.languages.map(l => l.slice(0, 2)).map(l => texts.find(t => t.lang.slice(0, 2) === l)).find(t => t);
+  function update() {
+    const target = document.getElementById(location.hash.slice(1));
+    const shown = target?.closest('main') || preferred || document.getElementById('english');
+    for (const text of texts) text.hidden = text !== shown;
+    for (const link of document.querySelectorAll('nav a')) {
+      if (link.hash === '#' + shown.id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    document.documentElement.lang = shown.lang;
+    document.title = shown.querySelector('h1').textContent;
+    if (target === shown) scrollTo(0, 0);
+    else target?.scrollIntoView();
+  }
+  addEventListener('hashchange', update);
+  update();
+</script>
 </body>
 </html>
