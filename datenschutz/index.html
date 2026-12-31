@@ -15,12 +15,22 @@
   main { max-width: 44rem; margin: 0 auto; }
   main:target, main :target { scroll-margin-top: 1rem; }
   [hidden] { display: none; }
-  nav { max-width: 44rem; margin: 0 auto 2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
-  nav a {
-    display: flex; align-items: center; gap: .5rem; padding: .5rem .875rem; border: 1px solid #2a3a48; border-radius: .75rem;
-    background: var(--panel); color: var(--ice); text-decoration: none;
+  nav { max-width: 44rem; margin: 0 auto 2rem; }
+  details { position: relative; width: 13rem; }
+  summary, nav a { display: flex; align-items: center; gap: .75rem; padding: .625rem .875rem; color: var(--ice); }
+  summary { border: 1px solid #2a3a48; border-radius: .75rem; background: var(--panel); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ""; width: .5rem; height: .5rem; margin: -.25rem .25rem 0 auto; border: solid var(--mint); border-width: 0 2px 2px 0; rotate: 45deg;
   }
-  nav a[aria-current] { border-color: var(--mint); box-shadow: 0 0 .75rem rgb(61 219 176 / .35); }
+  [open] > summary { border-color: var(--mint); }
+  [open] > summary::after { margin-top: .25rem; rotate: 225deg; }
+  details div {
+    position: absolute; z-index: 1; width: 100%; margin-top: .375rem; border: 1px solid #2a3a48; border-radius: .75rem;
+    background: var(--panel); box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / .6);
+  }
+  nav a { text-decoration: none; }
+  nav a[aria-current]::after { content: "✓" / ""; margin-left: auto; color: var(--mint); }
   nav svg { width: 1.75rem; height: 1.3125rem; border-radius: .2rem; }
   h1 { margin: 0 0 1rem; color: var(--mint); font-size: 1.75rem; line-height: 1.25; hyphens: auto; }
   h2 { margin: 2.5rem 0 .5rem; font-size: 1.375rem; line-height: 1.3; }
@@ -29,7 +39,7 @@
   ul { padding-left: 1.25rem; }
   li { margin-bottom: .5rem; }
   a { color: var(--mint); }
-  a:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
   table { width: 100%; border-collapse: collapse; background: var(--panel); }
   th, td { width: 50%; padding: .625rem .75rem; border: 1px solid #2a3a48; text-align: left; vertical-align: top; }
 </style>
@@ -43,11 +53,16 @@
   <symbol id="flag-fr" viewBox="0 0 60 45"><path fill="#002654" d="M0,0h20v45h-20z"/><path fill="#FFFFFF" d="M20,0h20v45h-20z"/><path fill="#CE1126" d="M40,0h20v45h-20z"/></symbol>
 </svg>
 <nav aria-label="Sprache / Language">
+<details>
+<summary>Sprache / Language</summary>
+<div>
   <a href="#deutsch" lang="de" hreflang="de"><svg aria-hidden="true"><use href="#flag-de"/></svg>Deutsch</a>
   <a href="#english" lang="en" hreflang="en"><svg aria-hidden="true"><use href="#flag-en"/></svg>English</a>
   <a href="#espanol" lang="es" hreflang="es"><svg aria-hidden="true"><use href="#flag-es"/></svg>Español</a>
   <a href="#portugues" lang="pt-BR" hreflang="pt-BR"><svg aria-hidden="true"><use href="#flag-pt"/></svg>Português</a>
   <a href="#francais" lang="fr" hreflang="fr"><svg aria-hidden="true"><use href="#flag-fr"/></svg>Français</a>
+</div>
+</details>
 </nav>
 <main id="deutsch" lang="de">
   <h1>Datenschutzerklärung für Word Sandwich</h1>
@@ -74,17 +89,22 @@
   <h2>Bestenlisten mit Google Play Games</h2>
   <p>Die Bestenlisten stellt Google Play Games bereit. Hast du ein Play-Games-Profil, meldet Google dich beim Start der App
     automatisch an, je nachdem, was du bei Play Games eingestellt hast. Hast du keins, fragt Google dich erst, wenn du
-    eine Bestenliste öffnest. Du kannst das ablehnen und trotzdem alles spielen.</p>
+    bei den Bestenlisten „Anmelden“ antippst. Du kannst das ablehnen und trotzdem alles spielen.</p>
   <table>
     <tr><th scope="col">Daten</th><th scope="col">Wozu</th></tr>
     <tr><td>Play-Games-Profil (Spielername, Bild, Kennung)</td><td>Anmeldung und Anzeige in den Bestenlisten</td></tr>
-    <tr><td>Punktzahl und Modus am Ende einer Runde, im Modus Endlos die Summe aller deiner Punkte</td><td>Bestenlisten</td></tr>
+    <tr><td>Punktzahl und Modus am Ende einer Runde, in den Modi Endlos und Feste Länge die Summe aller deiner Punkte und deine Wörter pro Minute</td><td>Bestenlisten</td></tr>
+    <tr><td>Freundesliste von Play Games, nur wenn du sie freigibst</td><td>Bestenlisten nur mit deinen Freunden</td></tr>
     <tr><td>Nutzungs- und Diagnosedaten von Google Play Games</td><td>nutzt Google, um den Dienst stabil zu halten und zu verbessern; sie können auch ohne Anmeldung anfallen</td></tr>
   </table>
-  <p>Bist du angemeldet, sendet die App die Punkte aus dem Daily, den 60-Sekunden-Runden, der festen Länge und dem Modus Endlos.
+  <p>Bist du angemeldet, sendet die App die Punkte aus dem Daily, den 60-Sekunden-Runden, der festen Länge und dem Modus Endlos,
+    bei den letzten beiden auch deine Wörter pro Minute.
     Deine gefundenen Wörter sendet sie nicht. Duelle und nachgespielte Dailys zählen nicht für die Bestenlisten.</p>
+  <p><strong>Freunde:</strong> Schaltest du die Bestenlisten auf Freunde um, bittet Google dich, deine Freundesliste für das Spiel freizugeben. Gibst du
+    sie frei, zeigt dir die App Spielername, Platz und Ergebnis deiner Freunde. Sie speichert die Liste nicht, und ich bekomme sie nicht. Ohne Freigabe
+    kannst du alles andere nutzen. In den Einstellungen von Google Play Games nimmst du die Freigabe zurück.</p>
   <p><strong>Wer dich sieht</strong>, legst du in deinem Play-Games-Profil fest. Ist es öffentlich, sehen alle deinen Spielernamen, deinen
-    Platz und deine Punkte.</p>
+    Platz und deine Ergebnisse.</p>
   <p><strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 Buchst. b DSGVO: Die Daten sind nötig, um dir die Bestenlisten bereitzustellen.
     Für die Verarbeitung durch Google gilt die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
 
@@ -161,7 +181,7 @@
   <ul>
     <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irland, betreibt Google Play, Google Play Games, AdMob und Firebase. Bei Firebase verarbeitet Google die Daten in meinem Auftrag. Dabei können Daten an Google LLC in die USA übertragen werden. <a href="https://policies.google.com/privacy?hl=de">Datenschutz bei Google</a></li>
     <li><strong>GitHub, Inc.</strong>, USA, stellt die Webseiten bereit. Dabei können Daten in die USA übertragen werden. <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutz bei GitHub</a></li>
-    <li><strong>Andere Spieler</strong> sehen in den Bestenlisten Spielername, Platz und Punkte, wenn dein Profil das erlaubt. Dein Gegner im Online-Duell sieht deine Punkte und die Anzahl deiner Wörter.</li>
+    <li><strong>Andere Spieler</strong> sehen in den Bestenlisten Spielername, Platz und Ergebnisse, wenn dein Profil das erlaubt. Dein Gegner im Online-Duell sieht deine Punkte und die Anzahl deiner Wörter.</li>
   </ul>
   <p><strong>Übertragung in die USA:</strong> Google LLC und GitHub, Inc. sind nach dem Datenschutzrahmen EU-USA zertifiziert. Für zertifizierte
     Unternehmen hat die EU-Kommission ein angemessenes Datenschutzniveau festgestellt (Art. 45 DSGVO). Die
@@ -224,17 +244,22 @@
 
   <h2>Leaderboards with Google Play Games</h2>
   <p>The leaderboards are provided by Google Play Games. If you have a Play Games profile, Google signs you in automatically when the
-    app starts, depending on your Play Games settings. If you have none, Google only asks you when you open a leaderboard. You can
+    app starts, depending on your Play Games settings. If you have none, Google only asks you when you tap “Sign In” in the leaderboards. You can
     decline and still play everything.</p>
   <table>
     <tr><th scope="col">Data</th><th scope="col">Purpose</th></tr>
     <tr><td>Play Games profile (player name, picture, identifier)</td><td>Sign-in and display in the leaderboards</td></tr>
-    <tr><td>Score and mode at the end of a round; in Endless mode the total of all your points</td><td>Leaderboards</td></tr>
+    <tr><td>Score and mode at the end of a round; in Endless and Fixed Length the total of all your points and your words per minute</td><td>Leaderboards</td></tr>
+    <tr><td>Play Games friends list, only if you share it</td><td>Leaderboards with only your friends</td></tr>
     <tr><td>Usage and diagnostic data of Google Play Games</td><td>used by Google to keep the service stable and improve it; may also be collected without signing in</td></tr>
   </table>
-  <p>If you are signed in, the app sends the points from the Daily, the 60-second rounds, Fixed Length and Endless.
+  <p>If you are signed in, the app sends the points from the Daily, the 60-second rounds, Fixed Length and Endless,
+    and for the last two also your words per minute.
     It does not send the words you found. Duels and replayed Dailies do not count for the leaderboards.</p>
-  <p><strong>Who can see you</strong> is set in your Play Games profile. If it is public, everyone can see your player name, your rank and your points.</p>
+  <p><strong>Friends:</strong> If you switch the leaderboards to friends, Google asks you to share your friends list with the game. If you do, the app
+    shows you the player name, rank and result of your friends. It does not store the list, and I do not receive it. Without sharing it you can use
+    everything else. You can withdraw access in the Google Play Games settings.</p>
+  <p><strong>Who can see you</strong> is set in your Play Games profile. If it is public, everyone can see your player name, your rank and your results.</p>
   <p><strong>The legal basis</strong> is Art. 6(1)(b) GDPR: the data is necessary to provide the leaderboards to you.
     The <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> applies to processing by Google.</p>
 
@@ -304,7 +329,7 @@
   <ul>
     <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Ireland, runs Google Play, Google Play Games, AdMob and Firebase. For Firebase, Google processes the data on my behalf. Data may be transferred to Google LLC in the USA. <a href="https://policies.google.com/privacy?hl=en">Privacy at Google</a></li>
     <li><strong>GitHub, Inc.</strong>, USA, hosts the web pages. Data may be transferred to the USA. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Privacy at GitHub</a></li>
-    <li><strong>Other players</strong> see your player name, rank and points in the leaderboards if your profile allows it. Your opponent in an online duel sees your points and the number of your words.</li>
+    <li><strong>Other players</strong> see your player name, rank and results in the leaderboards if your profile allows it. Your opponent in an online duel sees your points and the number of your words.</li>
   </ul>
   <p><strong>Transfer to the USA:</strong> Google LLC and GitHub, Inc. are certified under the EU-US Data Privacy Framework. The European Commission
     has found an adequate level of data protection for certified companies (Art. 45 GDPR). The
@@ -363,17 +388,22 @@
 
   <h2>Clasificaciones con Google Play Juegos</h2>
   <p>Las clasificaciones las ofrece Google Play Juegos. Si tienes un perfil de Play Juegos, Google inicia tu sesión automáticamente al abrir la
-    app, según tus ajustes de Play Juegos. Si no tienes ninguno, Google solo te pregunta cuando abres una clasificación. Puedes rechazarlo y
+    app, según tus ajustes de Play Juegos. Si no tienes ninguno, Google solo te pregunta cuando tocas «Iniciar sesión» en las clasificaciones. Puedes rechazarlo y
     jugar a todo igualmente.</p>
   <table>
     <tr><th scope="col">Datos</th><th scope="col">Para qué</th></tr>
     <tr><td>Perfil de Play Juegos (nombre de jugador, imagen, identificador)</td><td>Inicio de sesión y visualización en las clasificaciones</td></tr>
-    <tr><td>Puntuación y modo al final de una partida; en el modo Sin fin, la suma de todos tus puntos</td><td>Clasificaciones</td></tr>
+    <tr><td>Puntuación y modo al final de una partida; en los modos Sin fin y Longitud fija, la suma de todos tus puntos y tus palabras por minuto</td><td>Clasificaciones</td></tr>
+    <tr><td>Lista de amigos de Play Juegos, solo si la compartes</td><td>Clasificaciones solo con tus amigos</td></tr>
     <tr><td>Datos de uso y diagnóstico de Google Play Juegos</td><td>Google los usa para mantener estable el servicio y mejorarlo; también pueden recogerse sin iniciar sesión</td></tr>
   </table>
-  <p>Si has iniciado sesión, la app envía los puntos del reto diario, de las partidas de 60 segundos, de Longitud fija y de Sin fin.
+  <p>Si has iniciado sesión, la app envía los puntos del reto diario, de las partidas de 60 segundos, de Longitud fija y de Sin fin,
+    y en los dos últimos también tus palabras por minuto.
     No envía las palabras que has encontrado. Los duelos y los retos diarios repetidos no cuentan para las clasificaciones.</p>
-  <p><strong>Quién puede verte</strong> lo decides en tu perfil de Play Juegos. Si es público, todos ven tu nombre de jugador, tu puesto y tus puntos.</p>
+  <p><strong>Amigos:</strong> si cambias las clasificaciones a amigos, Google te pide que compartas tu lista de amigos con el juego. Si lo haces, la app
+    te muestra el nombre de jugador, el puesto y el resultado de tus amigos. No guarda la lista y yo no la recibo. Sin compartirla puedes usar todo lo
+    demás. Puedes retirar el acceso en los ajustes de Google Play Juegos.</p>
+  <p><strong>Quién puede verte</strong> lo decides en tu perfil de Play Juegos. Si es público, todos ven tu nombre de jugador, tu puesto y tus resultados.</p>
   <p><strong>La base jurídica</strong> es el art. 6, apdo. 1, letra b) del RGPD: los datos son necesarios para ofrecerte las clasificaciones.
     Al tratamiento por parte de Google se le aplica la <a href="https://policies.google.com/privacy?hl=es">Política de Privacidad de Google</a>.</p>
 
@@ -444,7 +474,7 @@
   <ul>
     <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublín 4, Irlanda, gestiona Google Play, Google Play Juegos, AdMob y Firebase. En Firebase, Google trata los datos por encargo mío. Los datos pueden transferirse a Google LLC en EE. UU. <a href="https://policies.google.com/privacy?hl=es">Privacidad en Google</a></li>
     <li><strong>GitHub, Inc.</strong>, EE. UU., aloja las páginas web. Los datos pueden transferirse a EE. UU. <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">Privacidad en GitHub</a></li>
-    <li><strong>Otros jugadores</strong> ven en las clasificaciones tu nombre de jugador, tu puesto y tus puntos si tu perfil lo permite. Tu rival en un duelo en línea ve tus puntos y el número de tus palabras.</li>
+    <li><strong>Otros jugadores</strong> ven en las clasificaciones tu nombre de jugador, tu puesto y tus resultados si tu perfil lo permite. Tu rival en un duelo en línea ve tus puntos y el número de tus palabras.</li>
   </ul>
   <p><strong>Transferencia a EE. UU.:</strong> Google LLC y GitHub, Inc. están certificadas según el Marco de Privacidad de Datos UE-EE. UU. La Comisión
     Europea ha constatado un nivel adecuado de protección de datos para las empresas certificadas (art. 45 del RGPD). La
@@ -505,17 +535,22 @@
 
   <h2>Rankings com o Google Play Games</h2>
   <p>Os rankings são oferecidos pelo Google Play Games. Se você tem um perfil do Play Games, o Google faz seu login automaticamente ao abrir o
-    app, conforme suas configurações do Play Games. Se não tem, o Google só pergunta quando você abre um ranking. Você pode recusar e jogar
+    app, conforme suas configurações do Play Games. Se não tem, o Google só pergunta quando você toca em “Fazer login” nos rankings. Você pode recusar e jogar
     tudo mesmo assim.</p>
   <table>
     <tr><th scope="col">Dados</th><th scope="col">Para quê</th></tr>
     <tr><td>Perfil do Play Games (nome de jogador, imagem, identificador)</td><td>Login e exibição nos rankings</td></tr>
-    <tr><td>Pontuação e modo no fim de uma partida; no modo Sem fim, a soma de todos os seus pontos</td><td>Rankings</td></tr>
+    <tr><td>Pontuação e modo no fim de uma partida; nos modos Sem fim e Tamanho fixo, a soma de todos os seus pontos e suas palavras por minuto</td><td>Rankings</td></tr>
+    <tr><td>Lista de amigos do Play Games, só se você a compartilhar</td><td>Rankings só com seus amigos</td></tr>
     <tr><td>Dados de uso e diagnóstico do Google Play Games</td><td>usados pelo Google para manter o serviço estável e melhorá-lo; também podem ser coletados sem login</td></tr>
   </table>
-  <p>Se você estiver conectado, o app envia os pontos do desafio diário, das partidas de 60 segundos, do Tamanho fixo e do Sem fim.
+  <p>Se você estiver conectado, o app envia os pontos do desafio diário, das partidas de 60 segundos, do Tamanho fixo e do Sem fim,
+    e nos dois últimos também suas palavras por minuto.
     Ele não envia as palavras que você encontrou. Duelos e desafios diários repetidos não contam para os rankings.</p>
-  <p><strong>Quem pode ver você</strong> é definido no seu perfil do Play Games. Se ele for público, todos veem seu nome de jogador, sua posição e seus pontos.</p>
+  <p><strong>Amigos:</strong> se você mudar os rankings para amigos, o Google pede que você compartilhe sua lista de amigos com o jogo. Se você fizer isso, o
+    app mostra o nome de jogador, a posição e o resultado dos seus amigos. Ele não guarda a lista, e eu não a recebo. Sem compartilhá-la, você pode usar
+    todo o resto. Você pode retirar o acesso nas configurações do Google Play Games.</p>
+  <p><strong>Quem pode ver você</strong> é definido no seu perfil do Play Games. Se ele for público, todos veem seu nome de jogador, sua posição e seus resultados.</p>
   <p><strong>A base legal</strong> é o art. 6(1)(b) do RGPD: os dados são necessários para oferecer os rankings a você.
     Para o tratamento pelo Google, vale a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>.</p>
 
@@ -586,7 +621,7 @@
   <ul>
     <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irlanda, opera o Google Play, o Google Play Games, o AdMob e o Firebase. No Firebase, o Google trata os dados em meu nome. Os dados podem ser transferidos para a Google LLC nos EUA. <a href="https://policies.google.com/privacy?hl=pt-BR">Privacidade no Google</a></li>
     <li><strong>GitHub, Inc.</strong>, EUA, hospeda as páginas. Os dados podem ser transferidos para os EUA. <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">Privacidade no GitHub</a></li>
-    <li><strong>Outros jogadores</strong> veem nos rankings seu nome de jogador, sua posição e seus pontos, se o seu perfil permitir. Seu adversário em um duelo online vê seus pontos e o número das suas palavras.</li>
+    <li><strong>Outros jogadores</strong> veem nos rankings seu nome de jogador, sua posição e seus resultados, se o seu perfil permitir. Seu adversário em um duelo online vê seus pontos e o número das suas palavras.</li>
   </ul>
   <p><strong>Transferência para os EUA:</strong> a Google LLC e a GitHub, Inc. são certificadas pelo Quadro de Privacidade de Dados UE-EUA. A Comissão Europeia
     reconheceu um nível adequado de proteção de dados para empresas certificadas (art. 45 do RGPD). A
@@ -647,17 +682,22 @@
 
   <h2>Classements avec Google Play Jeux</h2>
   <p>Les classements sont fournis par Google Play Jeux. Si tu as un profil Play Jeux, Google te connecte automatiquement au démarrage de l’appli,
-    selon tes paramètres Play Jeux. Si tu n’en as pas, Google ne te le demande que lorsque tu ouvres un classement. Tu peux refuser et jouer quand
+    selon tes paramètres Play Jeux. Si tu n’en as pas, Google ne te le demande que lorsque tu touches «&nbsp;Se connecter&nbsp;» dans les classements. Tu peux refuser et jouer quand
     même à tout.</p>
   <table>
     <tr><th scope="col">Données</th><th scope="col">Pourquoi</th></tr>
     <tr><td>Profil Play Jeux (nom de joueur, image, identifiant)</td><td>Connexion et affichage dans les classements</td></tr>
-    <tr><td>Score et mode à la fin d’une partie&nbsp;; en mode Sans fin, le total de tous tes points</td><td>Classements</td></tr>
+    <tr><td>Score et mode à la fin d’une partie&nbsp;; en modes Sans fin et Longueur fixe, le total de tous tes points et tes mots par minute</td><td>Classements</td></tr>
+    <tr><td>Liste d’amis Play Jeux, seulement si tu la partages</td><td>Classements avec tes amis uniquement</td></tr>
     <tr><td>Données d’utilisation et de diagnostic de Google Play Jeux</td><td>utilisées par Google pour assurer la stabilité du service et l’améliorer&nbsp;; elles peuvent aussi être collectées sans connexion</td></tr>
   </table>
-  <p>Si tu es connecté, l’appli envoie les points du défi du jour, des parties de 60 secondes, de Longueur fixe et de Sans fin.
+  <p>Si tu es connecté, l’appli envoie les points du défi du jour, des parties de 60 secondes, de Longueur fixe et de Sans fin,
+    et pour ces deux derniers aussi tes mots par minute.
     Elle n’envoie pas les mots que tu as trouvés. Les duels et les défis rejoués ne comptent pas pour les classements.</p>
-  <p><strong>Qui peut te voir</strong>, tu le décides dans ton profil Play Jeux. S’il est public, tout le monde voit ton nom de joueur, ton rang et tes points.</p>
+  <p><strong>Amis&nbsp;:</strong> si tu passes les classements sur tes amis, Google te demande de partager ta liste d’amis avec le jeu. Si tu acceptes, l’appli
+    t’affiche le nom de joueur, le rang et le résultat de tes amis. Elle n’enregistre pas la liste, et je ne la reçois pas. Sans ce partage, tu peux
+    utiliser tout le reste. Tu peux retirer l’accès dans les paramètres de Google Play Jeux.</p>
+  <p><strong>Qui peut te voir</strong>, tu le décides dans ton profil Play Jeux. S’il est public, tout le monde voit ton nom de joueur, ton rang et tes résultats.</p>
   <p><strong>La base juridique</strong> est l’art. 6, par. 1, point b) du RGPD&nbsp;: les données sont nécessaires pour te fournir les classements.
     Le traitement par Google est soumis aux <a href="https://policies.google.com/privacy?hl=fr">Règles de confidentialité de Google</a>.</p>
 
@@ -729,7 +769,7 @@
   <ul>
     <li><strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irlande, exploite Google Play, Google Play Jeux, AdMob et Firebase. Pour Firebase, Google traite les données pour mon compte. Des données peuvent être transférées à Google LLC aux États-Unis. <a href="https://policies.google.com/privacy?hl=fr">Confidentialité chez Google</a></li>
     <li><strong>GitHub, Inc.</strong>, États-Unis, héberge les pages web. Des données peuvent être transférées aux États-Unis. <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">Confidentialité chez GitHub</a></li>
-    <li><strong>Les autres joueurs</strong> voient dans les classements ton nom de joueur, ton rang et tes points si ton profil le permet. Ton adversaire dans un duel en ligne voit tes points et le nombre de tes mots.</li>
+    <li><strong>Les autres joueurs</strong> voient dans les classements ton nom de joueur, ton rang et tes résultats si ton profil le permet. Ton adversaire dans un duel en ligne voit tes points et le nombre de tes mots.</li>
   </ul>
   <p><strong>Transfert aux États-Unis&nbsp;:</strong> Google LLC et GitHub, Inc. sont certifiées selon le cadre de protection des données UE-États-Unis. La
     Commission européenne a constaté un niveau de protection adéquat pour les entreprises certifiées (art. 45 du RGPD). La
@@ -768,14 +808,17 @@
 <script>
   // Shows one language: the one the link points into, otherwise the first one of the browser that is here. Without script all are shown.
   const texts = [...document.querySelectorAll('main')];
+  const menu = document.querySelector('details');
   const preferred = navigator.languages.map(l => l.slice(0, 2)).map(l => texts.find(t => t.lang.slice(0, 2) === l)).find(t => t);
   function update() {
     const target = document.getElementById(location.hash.slice(1));
     const shown = target?.closest('main') || preferred || document.getElementById('english');
     for (const text of texts) text.hidden = text !== shown;
     for (const link of document.querySelectorAll('nav a')) {
-      if (link.hash === '#' + shown.id) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
+      if (link.hash === '#' + shown.id) {
+        link.setAttribute('aria-current', 'true');
+        menu.firstElementChild.replaceChildren(...link.cloneNode(true).childNodes);
+      } else link.removeAttribute('aria-current');
     }
     document.documentElement.lang = shown.lang;
     document.title = shown.querySelector('h1').textContent;
@@ -783,6 +826,13 @@
     else target?.scrollIntoView();
   }
   addEventListener('hashchange', update);
+  // Closes after a choice, a click elsewhere and Escape.
+  addEventListener('click', event => { if (!event.target.closest('summary')) menu.open = false; });
+  addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.firstElementChild.focus();
+  });
   update();
 </script>
 </body>
